@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Problema Resuelto</title>
   <meta name="theme-color" content="#144148">
-  <link id="favicon" rel="icon" type="image/png" href="favicon-oscuro.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon-oscuro.png?v=2">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <style>
     html, body { margin: 0; height: 100%; background: #EEF3F1; }
     @media (prefers-color-scheme: dark) { html, body { background: #262624; } }
@@ -19,7 +19,12 @@
     (function () {
       var oscuro = window.matchMedia('(prefers-color-scheme: dark)');
       function pintar() {
-        document.getElementById('favicon').href = oscuro.matches ? 'favicon-blanco.png' : 'favicon-oscuro.png';
+        document.querySelectorAll('link[rel~="icon"]').forEach(function (l) { l.remove(); });
+        var l = document.createElement('link');
+        l.rel = 'icon';
+        l.type = 'image/png';
+        l.href = (oscuro.matches ? 'favicon-blanco.png' : 'favicon-oscuro.png') + '?v=2';
+        document.head.appendChild(l);
       }
       pintar();
       if (oscuro.addEventListener) oscuro.addEventListener('change', pintar);
