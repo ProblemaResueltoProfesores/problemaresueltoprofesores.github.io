@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Problema Resuelto</title>
+  <meta name="theme-color" content="#144148">
+  <link id="favicon" rel="icon" type="image/png" href="favicon-oscuro.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #EEF3F1; }
+    @media (prefers-color-scheme: dark) { html, body { background: #262624; } }
+    iframe { border: 0; width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <iframe src="https://script.google.com/macros/s/AKfycbz4thxDDcznck5RSJFEoAU-6R_UXxz2jxgLWbcdfGMKRkY8bSDnNvCVcgGmVfHWZQ5f/exec" title="Problema Resuelto" allow="clipboard-write"></iframe>
+  <script>
+    (function () {
+      var oscuro = window.matchMedia('(prefers-color-scheme: dark)');
+      function pintar() {
+        document.getElementById('favicon').href = oscuro.matches ? 'favicon-blanco.png' : 'favicon-oscuro.png';
+      }
+      pintar();
+      if (oscuro.addEventListener) oscuro.addEventListener('change', pintar);
+    })();
+  </script>
+</body>
+</html>
