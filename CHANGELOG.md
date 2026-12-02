@@ -13,8 +13,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.4](#versión-14--opening-public-old) | Opening, public | Old |
 | [1.5](#versión-15--update-rework--hotfixes-major-old) | Update, Rework & Hotfixes, Major | Old |
 | [1.5.1](#versión-151--update--hotfix-minor-superseded) | Update & Hotfix, Minor | Superseded |
-| [1.5.2](#versión-152--update--hotfix-minor-active) | Update & Hotfix, Minor | old |
-| [1.5.3](#versión-153--update-minor-in-progress) | Update, Minor | Active |
+| [1.5.12](#versión-152--update--hotfix-minor-active) | Update & Hotfix, Minor | old |
+| [1.5.2](#versión-153--update-minor-in-progress) | Update, Minor | Active |
 
 ## Leyenda
 
