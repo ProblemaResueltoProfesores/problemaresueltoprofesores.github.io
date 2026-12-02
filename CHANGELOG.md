@@ -308,7 +308,7 @@ Las versiones van de la más antigua a la más nueva.
   - queda registrado quién lo activó, cuándo, por cuánto tiempo y el primer ingreso del developer, y se apaga solo.
 
 > [!IMPORTANT]
-> El control aplica dentro de la app y se basa en la confianza dada al developer: quien tiene acceso al código o a la hoja de cálculo podría ver los datos directamente.
+> El control aplica dentro de la app y se basa en la confianza dada al developer.
 
 ### Nueva pestaña «Equipo» para profesores
 - **Qué muestra:** lista de solo lectura del personal, con nombre, rol, cursos y niveles, estado en línea o «visto hace X min» y un botón de chat.
