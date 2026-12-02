@@ -15,6 +15,7 @@ Las versiones van de la más antigua a la más nueva.
 | [1.5.1](#versión-151--update--hotfix-minor-superseded) | Update & Hotfix, Minor | Superseded |
 | [1.5.11](#versión-1511--update--hotfix-minor-old) | Update & Hotfix, Minor | Old |
 | [1.5.2](#versión-152--update-minor-active) | Update, Minor | Active |
+| [1.6](#versión-16--update-major-in-progress) | Update, Major | In progress |
 
 ## Leyenda
 
@@ -460,6 +461,35 @@ Las versiones van de la más antigua a la más nueva.
   ```js
   const v15Url = r => 'https:' + '/' + '/' + r;
   ```
+
+---
+
+## Versión 1.6 — Update, Major (In progress)
+
+*Apunte: clases y paquetes grupales; en planificación, todavía sin código.*
+
+> [!NOTE]
+> Esta versión se está planeando. Lo de abajo es la idea acordada hasta ahora y puede cambiar antes de empezar a programarla.
+
+### Paquetes grupales
+- **Nuevo:** paquetes para un grupo de alumnos, con el precio que pone Administración.
+- **Al programar:** se puede elegir un paquete grupal para la clase.
+- **Remuneración del profesor:** la define Administración, en la mayoría de los casos a mano.
+
+### Clases grupales sueltas
+- **Nuevo:** programar una clase grupal que no forma parte de ningún paquete.
+- **Precio igual para todos:** Administración pone el precio por hora y se replica a cada alumno de la clase. Por ejemplo, si pone `S/ 30` la hora, cada alumno paga `S/ 30` por hora.
+
+<details>
+<summary>Por definir</summary>
+
+- Si el precio del paquete grupal es por alumno o por todo el grupo.
+- Qué pasa con el cobro y las horas del paquete si un alumno falta a una clase grupal.
+- Si la remuneración del profesor es por clase o por hora, y si cambia según cuántos alumnos asisten.
+- Si hay un número máximo de alumnos por clase grupal.
+- Cómo se ve una clase grupal en el calendario, en «Mis alumnos» y en el reporte del profesor.
+
+</details>
 
 ---
 
