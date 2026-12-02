@@ -478,7 +478,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ### Clases grupales sueltas
 - **Nuevo:** programar una clase grupal que no forma parte de ningún paquete.
-- **Precio igual para todos:** Administración pone el precio por hora y se replica a cada alumno de la clase. Por ejemplo, si pone `S/ 30` la hora, cada alumno paga `S/ 30` por hora.
+- **Precio igual para todos:** Administración pone el precio por hora y se replica a cada alumno de la clase.
 
 <details>
 <summary>Por definir</summary>
