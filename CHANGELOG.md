@@ -15,9 +15,13 @@ Las versiones van de la más antigua a la más nueva.
 | [1.5.1](#versión-151--update--hotfix-minor-superseded) | Update & Hotfix, Minor | Superseded |
 | [1.5.11](#versión-1511--update--hotfix-minor-old) | Update & Hotfix, Minor | Old |
 | [1.5.2](#versión-152--update-minor-active) | Update, Minor | Active |
+| [1.5.x](#versión-15x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.6](#versión-16--update-major-in-progress) | Update, Major | In progress |
-| [1.6.1](#versión-161--update-minor-planning) | Update, Minor | Planning |
-| [1.6.2](#versión-162--update-minor-planning) | Update, Minor | Planning |
+| [1.7](#versión-17--update-minor-planning) | Update, Minor | Planning |
+| [1.8](#versión-18--update-minor-backlog) | Update, Minor | Backlog |
+| [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
+| [1.10](#versión-110--update-minor-backlog) | Update, Minor | Backlog |
+| [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
 
 ## Leyenda
 
@@ -25,7 +29,7 @@ Las versiones van de la más antigua a la más nueva.
 
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
-| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales | `1.5.2` |
+| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `1.5.x` agrupa parches que aún no tienen número. | `1.5.2`, `1.10` |
 | **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
@@ -38,6 +42,8 @@ Las versiones van de la más antigua a la más nueva.
 | **Active** | Edición desplegada en producción y operativa. |
 | **In progress** | Siguiente versión inmediata: en planificación o en desarrollo. |
 | **Planning** | Versión posterior ya registrada, en espera hasta que termine la anterior. |
+| **Backlog** | Idea registrada sin fecha; se hará cuando el negocio la necesite. |
+| **Standby** | Reservada para emergencias: solo se publica si aparece un bug o hace falta un hotfix. |
 | **Test** | Disponible para validación y control de calidad. |
 | **Old** | Versión previa, discontinuada tras completar su ciclo. |
 | **Superseded** | Intento de despliegue sustituido por una variante corregida. |
@@ -467,9 +473,22 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
+## Versión 1.5.x — Hotfix, Minor (Standby)
+
+*Apunte: parches de emergencia sobre la 1.5.2; solo se publican si aparece un bug.*
+
+> [!NOTE]
+> No tiene contenido planeado. Si aparece un error en la 1.5.2, se arregla y se publica como 1.5.3, 1.5.4…, sin esperar a la 1.6.
+
+### Bugfixes e improvements
+- **Por qué:** la 1.5.2 es reciente y todavía no se ha usado lo suficiente. Aquí se irán anotando los errores y las mejoras que aparezcan con el uso diario.
+- **Pendiente:** sin cambios registrados por ahora.
+
+---
+
 ## Versión 1.6 — Update, Major (In progress)
 
-*Apunte: clases y paquetes grupales, chat renovado, configuración personal y ajustes tras usar la 1.5.2; en planificación, todavía sin código.*
+*Apunte: clases y paquetes grupales; en planificación, todavía sin código.*
 
 > [!NOTE]
 > Esta versión se está planeando. Lo de abajo es la idea acordada hasta ahora y puede cambiar antes de empezar a programarla.
@@ -494,186 +513,62 @@ Las versiones van de la más antigua a la más nueva.
 
 </details>
 
-### Chat renovado
-- **Más fluido y dinámico:** que los mensajes lleguen y se vean más rápido, con una experiencia más parecida a la de las apps de mensajería que ya usan los profes.
-- **Adjuntos:** enviar audios (notas de voz), fotos, videos y archivos.
-- **Apodos:** cada usuario puede ponerle un apodo a sus contactos. Son personales: solo los ve quien los puso.
-- **Nombres de grupos:** los chats grupales tienen nombre. Pueden cambiarlo el que creó el grupo (owner), cualquier administrador o quien el owner o un administrador autorice.
-- **Mejora general:** revisar toda la función para que se use de verdad en el día a día de la agencia.
-- **Optimización fuerte:** que el chat cargue y consuma menos, sin hacer más lenta el resto de la app.
+---
+
+## Versión 1.7 — Update, Minor (Planning)
+
+*Apunte: que no se pierdan reportes ni datos; planeada para después de la 1.6.*
+
+> [!NOTE]
+> Esta versión está en espera hasta que termine la 1.6. Llega como funciones con valores por defecto, sin pantalla de opciones (esa llega más adelante).
+
+### Reportes
+- **Borrador automático:** el reporte se guarda mientras se escribe. Si se cierra la app o se corta el internet, no se pierde.
+- **Recordatorio de reporte pendiente:** avisa al profesor si falta reportar una clase que ya terminó.
+- **Por qué:** sin reporte no hay planilla ni cobro.
+- **Sin cambios en la confirmación:** la casilla de confirmación del tiempo adicional queda igual.
+
+### Sesiones
+- **Cerrar sesión por inactividad:** la sesión se cierra sola si la app no se usa por un tiempo.
+- **Sesiones abiertas:** ver en qué dispositivos está abierta la cuenta y cerrar las demás.
+- **Por qué:** la app guarda datos bancarios.
 
 <details>
 <summary>Por definir</summary>
 
-- Tamaño máximo de cada audio, foto, video y archivo.
-- Dónde se guardan los adjuntos (por ejemplo, una carpeta privada de Drive) y quién puede verlos.
-- Cuánto tiempo se conservan los mensajes y adjuntos.
-- Qué tan «en vivo» puede ser el chat dentro de los límites de Google Apps Script.
+- Cuánto tiempo después de terminar la clase llega el recordatorio, y si también le llega a Administración.
+- Si el borrador se guarda solo en el navegador o en la cuenta (para seguirlo en otro dispositivo).
+- Cuánto tiempo de inactividad cierra la sesión y si es igual para todos los roles.
 
 </details>
 
-### Configuración personal
+---
+
+## Versión 1.8 — Update, Minor (Backlog)
+
+*Apunte: configuración esencial; sin fecha.*
+
+### Configuración esencial
 - **Botón ⚙:** en la barra superior. Abre un menú con **Configuración**, **Novedades** (el changelog), **Ayuda y reportar un problema** y **Cerrar sesión**.
-- **Todo es personal:** cada cambio afecta solo a quien lo hace. No cambia nada para los demás ni da acceso a nada que su rol no permita ver.
-- **Según el rol:** cada usuario ve solo las opciones de las funciones que usa. El Developer no ve opciones relacionadas con dinero.
-- **Cada opción explica qué hace:**
-  - nombre claro y una línea con lo que hace;
-  - **Afecta a:** en qué pantallas se nota el cambio;
-  - **vista previa en vivo** si la opción es visual;
-  - **valor por defecto** visible y botón **↺** para restablecer solo esa opción;
-  - punto **«Modificado»** si ya no está en su valor por defecto;
-  - ícono **ⓘ** con una explicación más larga en las opciones menos obvias;
-  - etiqueta **«Nuevo»** en las opciones que llegaron en la última versión.
-- **Buscador con sinónimos:** «oscuro» encuentra *Tema*, «grande» encuentra *Tamaño de letra* y *Botones grandes*, «silencio» encuentra *No molestar*.
-- **Respeta el dispositivo:** Tema y Animaciones vienen en **Automático**, que copia lo que el usuario ya eligió en su celular o computadora.
-- **Se guarda solo:** sin botón de guardar; aparece un aviso breve de «Guardado».
-- **Restablecer:** cada sección tiene «Restablecer esta sección» y al final está «Restablecer todo», ambos con confirmación.
-
-<details>
-<summary>Perfiles rápidos</summary>
-
-Botones arriba de todo que cambian varias opciones a la vez. Si después se cambia una opción, el perfil pasa a llamarse «Personalizado».
-
-| Perfil | Qué cambia |
-| --- | --- |
-| Estándar | Todo vuelve a su valor por defecto. |
-| Lectura cómoda | Letra grande, alto contraste, animaciones reducidas y botones grandes. |
-| Ahorro de datos | Fotos y videos solo al tocarlos, sin animaciones y actualización automática cada 5 minutos. |
-| Concentración | No molestar activado, sin mascota, sin ayudas y solo los avisos importantes. |
-| Compacto | Densidad compacta y letra pequeña, para ver más clases en pantalla. |
-
-</details>
-
-<details>
-<summary>Apariencia</summary>
+- **Una sola pantalla simple:** pocas opciones, cada una con una línea que explica qué hace, su valor por defecto y un botón **↺** para restablecerla.
+- **Todo es personal:** cada cambio afecta solo a quien lo hace y nunca da acceso a nada que su rol no permita ver. El Developer no ve opciones relacionadas con dinero.
+- **Se guarda en la cuenta:** sigue igual en cualquier celular o computadora, con una copia en el navegador para que abra al instante y sin parpadeo.
 
 | Opción | Qué hace | Opciones | Por defecto |
 | --- | --- | --- | --- |
-| Tema | Cambia los colores de toda la app. | Automático, Claro, Oscuro, Programado | Automático |
-| Horario del tema | Con «Programado», elige cuándo se usa el modo oscuro. | Desde y hasta (por ejemplo, 7:00 p. m. a 6:00 a. m.) | 7:00 p. m. a 6:00 a. m. |
-| Tipo de modo oscuro | Cambia el fondo del modo oscuro. «Negro puro» gasta menos batería en pantallas OLED. | Gris oscuro, Negro puro | Gris oscuro |
-| Color de acento | Cambia el color de botones, pestañas activas y enlaces. | Verde de la marca y una paleta de colores | Verde de la marca |
-| Fondo | Cambia el fondo detrás de las tarjetas. | Liso, Suave con textura | Liso |
-| Esquinas | Cambia la forma de tarjetas y botones. | Redondeadas, Rectas | Redondeadas |
-| Densidad | Cambia el espacio entre elementos; «Compacta» muestra más cosas en pantalla. | Cómoda, Compacta | Cómoda |
-| Mascota | Define cuándo aparece la mascota. | Siempre, Solo en momentos importantes, Nunca | Solo en momentos importantes |
-| Animaciones | Controla los movimientos de la interfaz. «Automático» las reduce si el dispositivo tiene activado «reducir movimiento». | Automático, Todas, Reducidas, Ninguna | Automático |
-| Confeti | Muestra u oculta el confeti al confirmar pagos y logros. | Sí, No | Sí |
-
-</details>
-
-<details>
-<summary>Texto y lectura</summary>
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
+| Tema | Cambia los colores de toda la app. «Automático» copia lo que eligió el usuario en su celular o computadora. | Automático, Claro, Oscuro, Programado | Automático |
+| Horario del tema | Con «Programado», elige cuándo se usa el modo oscuro. | Desde y hasta | 7:00 p. m. a 6:00 a. m. |
 | Tamaño de letra | Agranda o achica todo el texto de la app. | Pequeña (90 %), Normal (100 %), Grande (115 %), Muy grande (130 %) | Normal |
-| Tipo de letra | Cambia la fuente. | Estándar, Alta legibilidad | Estándar |
-| Espacio entre líneas | Separa más las líneas para leer con menos esfuerzo. | Normal, Amplio | Normal |
-| Formato de hora | Cómo se muestran las horas. | 12 h (3:00 p. m.), 24 h (15:00) | 12 h |
-| Formato de fecha | Cómo se muestran las fechas. | 01/12/2026, 1 dic 2026, martes 1 de diciembre | 1 dic 2026 |
-
-</details>
-
-<details>
-<summary>Accesibilidad</summary>
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
-| Alto contraste | Aumenta el contraste de textos y bordes. | Sí, No | No |
-| Botones grandes | Lleva botones y casillas a 44 × 44 píxeles para tocarlos mejor en el celular. | Sí, No | No |
-| Subrayar enlaces | Subraya todos los enlaces para distinguirlos mejor. | Sí, No | No |
-| Foco visible | Marca claramente dónde estás al navegar con el teclado. | Sí, No | Sí |
-
-Aunque «Botones grandes» esté apagado, todo lo que se toca mide al menos 24 × 24 píxeles (WCAG 2.2).
-
-</details>
-
-<details>
-<summary>Calendario y clases</summary>
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
-| Vista al abrir | Cómo se muestra «Mis clases» al entrar. | Día, Semana, Lista | Semana |
-| Horario visible | Rango de horas que muestra el calendario. | Desde 6:00 hasta 23:00, en pasos de 1 hora | 7:00 a 22:00 |
-| Primer día de la semana | Día con el que empieza la semana en el calendario. | Lunes, Domingo | Lunes |
-| Fines de semana | Muestra u oculta sábado y domingo. | Sí, No | Sí |
-| Semáforo de carga | Muestra el color de carga semanal (verde, amarillo, rojo) en los bordes y nombres. Los límites de 4 h y 8 h no cambian. | Sí, No | Sí |
-| Clases canceladas | Muestra las clases canceladas tachadas o las oculta. | Mostrar tachadas, Ocultar | Mostrar tachadas |
-| Colores por modalidad | Distingue presencial y virtual con colores distintos. | Sí, No | Sí |
-
-</details>
-
-<details>
-<summary>Chat</summary>
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
-| Enviar con Enter | Define si Enter envía el mensaje o hace un salto de línea. | Enter envía, Ctrl + Enter envía | Enter envía |
-| Fotos y videos | Define si se cargan solos o solo al tocarlos (ahorra datos). | Automático, Al tocar | Automático |
-| Tamaño de los mensajes | Agranda o achica las burbujas del chat. | Normal, Grande | Normal |
-| Vista previa | Muestra el inicio del último mensaje en la lista de chats. | Sí, No | Sí |
-| Orden de la lista | Cómo se ordenan los chats. | Más recientes, No leídos primero | Más recientes |
-| Hora en cada mensaje | Muestra la hora de envío. | Siempre, Al tocar el mensaje | Siempre |
-| Velocidad de las notas de voz | Velocidad al reproducir audios. | 1×, 1.5×, 2× | 1× |
-| Silenciar un chat | Apaga los avisos de un chat. Se elige desde el propio chat y se lista aquí. | 1 hora, 8 horas, Siempre | — |
-| Chats fijados | Deja chats arriba de la lista. Se fijan desde el propio chat y se listan aquí. | — | — |
-| Respuestas rápidas | Textos personales que se envían con un toque (por ejemplo, «Ya estoy en camino»). | Crear, editar, borrar | Ninguna |
-| Mis apodos | Lista los apodos que puse, para editarlos o borrarlos. | — | — |
-
-</details>
-
-<details>
-<summary>Avisos y sonidos</summary>
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
 | Sonidos | Activa o apaga todos los sonidos de la app. | Sí, No | Sí |
 | Volumen | Volumen de los sonidos. | 0 % a 100 % | 60 % |
-| Avisos por tipo | Elige qué avisos aparecen: mensajes nuevos, clases nuevas, reprogramaciones, reportes pendientes, novedades de versión. | Sí o No por cada tipo | Todos Sí |
-| Contador de no leídos | Muestra el número rojo en las pestañas con novedades. | Sí, No | Sí |
-| No molestar | Silencia sonidos y avisos en un horario. | Desde y hasta (por ejemplo, 22:00 a 7:00) | Apagado |
-
-</details>
-
-<details>
-<summary>Funciones</summary>
-
-Interruptores para funciones opcionales. Las funciones necesarias para trabajar, como reportar clases o la casilla de confirmación del tiempo adicional, no aparecen aquí y no se pueden apagar.
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
+| No molestar | Silencia sonidos y avisos en un horario. | Desde y hasta | Apagado |
+| Avisos por tipo | Elige qué avisos aparecen: clases nuevas, reprogramaciones, reportes pendientes, novedades de versión. | Sí o No por cada tipo | Todos Sí |
+| Vista del calendario | Cómo se muestra «Mis clases» al entrar. | Día, Semana, Lista | Semana |
+| Horario visible | Rango de horas que muestra el calendario. | Desde 6:00 hasta 23:00 | 7:00 a 22:00 |
+| Fines de semana | Muestra u oculta sábado y domingo en el calendario. | Sí, No | Sí |
+| Duración al reprogramar | Duración que aparece ya elegida al reprogramar una clase. | 1 h, 1.5 h, 2 h | 1 h |
+| Modalidad al reprogramar | Modalidad que aparece ya elegida al reprogramar. | Presencial, Virtual | Presencial |
 | Novedades al actualizar | Muestra un resumen del changelog la primera vez que se abre una versión nueva. | Sí, No | Sí |
-| Ayudas | Muestra consejos breves la primera vez que se usa una función. | Sí, No | Sí |
-| Confirmaciones extra | Pide confirmar acciones comunes, como cancelar o reprogramar. Las acciones sensibles siempre piden confirmación. | Sí, No | Sí |
-
-</details>
-
-<details>
-<summary>Rendimiento</summary>
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
-| Actualización automática | Cada cuánto la app busca cambios nuevos. Menos seguido gasta menos datos y menos ejecuciones de Apps Script. | Cada 30 segundos, 1 minuto, 5 minutos, Solo manual | Cada 1 minuto |
-| Modo ligero | Apaga animaciones y mascota y carga las cosas a medida que se necesitan. Pensado para celulares lentos. | Sí, No | No |
-
-</details>
-
-<details>
-<summary>Detalles técnicos</summary>
-
-- **Dónde se guarda:** en la cuenta, en una hoja «Preferencias» con una fila por usuario, para que siga igual en cualquier celular o computadora. Además queda una copia en el navegador para cargar al instante.
-- **Sin parpadeo:** al abrir, se aplican primero el tema y el tamaño de letra guardados en el navegador, y luego se comparan con los del servidor.
-- **Cambios en vivo:** con variables CSS, sin recargar la página.
-- **Pocas llamadas:** los cambios hechos seguidos se juntan y se envían en una sola llamada.
-- **Validación en el servidor:**
-  - solo se aceptan opciones de una lista cerrada;
-  - cada valor se ajusta a su rango;
-  - las opciones de dinero se rechazan si las envía el Developer.
-- **Nunca da permisos:** la configuración solo cambia cómo se ve lo que el rol ya puede ver.
-- **Con versión:** la configuración guarda su propio número de versión, para que agregar opciones después no rompa lo guardado.
-
-</details>
 
 <details>
 <summary>Por definir</summary>
@@ -683,103 +578,24 @@ Interruptores para funciones opcionales. Las funciones necesarias para trabajar,
 
 </details>
 
-### Bugfixes e improvements (por definir)
-- **Por qué:** la 1.5.2 es reciente y todavía no se ha usado lo suficiente. Aquí se irán anotando los errores y las mejoras que aparezcan con el uso diario.
-- **Pendiente:** sin cambios registrados por ahora.
-
 ---
 
-## Versión 1.6.1 — Update, Minor (Planning)
+## Versión 1.9 — Update, Minor (Backlog)
 
-*Apunte: configuración avanzada; planeada para después de la 1.6.*
+*Apunte: comodidad en el día a día; sin fecha.*
 
-> [!NOTE]
-> Esta versión está en espera. Depende de la base de configuración de la 1.6 y puede cambiar antes de empezar.
-
-### Configuración avanzada
-- **Más opciones:** cada sección de Configuración suma un enlace «Más opciones» que despliega las opciones avanzadas. Quien no lo abre no ve nada distinto.
-
-<details>
-<summary>Inicio y navegación</summary>
-
-Va aparte de la 1.6 porque toca cómo se arma la app según el rol.
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
-| Pestaña al abrir | Pestaña que aparece primero al entrar a la app. | Cualquier pestaña disponible para el rol | Según el rol |
-| Orden de pestañas | Reordena las pestañas arrastrándolas. | Orden libre | Orden actual |
-| Ocultar pestañas | Esconde las pestañas que no se usan. Las necesarias para trabajar no se pueden ocultar. | Sí o No por pestaña | Ninguna oculta |
-| Posición de las pestañas | En el celular, abajo se alcanzan mejor con el pulgar. | Arriba, Abajo | Arriba |
-| Estilo de las pestañas | Muestra ícono y texto, o solo el ícono para ahorrar espacio. | Ícono y texto, Solo ícono | Ícono y texto |
-
-</details>
-
-<details>
-<summary>Calendario extra</summary>
+### Comodidad
 
 | Opción | Qué hace | Opciones | Por defecto |
 | --- | --- | --- | --- |
 | Colores por alumno | Cada profe elige un color para cada alumno en su calendario. Solo lo ve él. | Paleta de colores por alumno | Sin color |
-| Duración al reprogramar | Duración que aparece ya elegida al reprogramar una clase. | 1 h, 1.5 h, 2 h | 1 h |
-| Modalidad por defecto | Modalidad que aparece ya elegida al reprogramar. | Presencial, Virtual | Presencial |
-| Horas de la semana | Muestra el total de horas de la semana junto al semáforo. | Sí, No | Sí |
-| Zona horaria | Para quien da clases virtuales desde otro país. Las clases se siguen guardando en hora de Lima. | Lista de zonas horarias | Lima |
-
-</details>
-
-<details>
-<summary>Reportes de clase</summary>
-
-La casilla de confirmación del tiempo adicional no cambia y no se puede tocar desde Configuración.
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
-| Borrador automático | Guarda el reporte mientras se escribe; si se cierra la app, no se pierde. | Sí, No | Sí |
-| Frases frecuentes | Textos personales que se insertan con un toque en las observaciones. | Crear, editar, borrar | Ninguna |
-| Recordatorio de reporte | Avisa si falta reportar una clase que ya terminó. | 15, 30 o 60 minutos después, Apagado | 30 minutos |
-
-</details>
-
-<details>
-<summary>Herramientas</summary>
-
-| Opción | Qué hace |
-| --- | --- |
-| Ver solo lo que cambié | Lista solo las opciones que ya no están en su valor por defecto. |
-| Exportar | Genera un código con toda la configuración personal para guardarla. |
-| Importar | Pega un código exportado para recuperar la configuración. Se valida antes de aplicarse. |
-| Atajos de teclado | En computadora (por ejemplo, «/» abre el buscador). Apagados por defecto. |
-
-</details>
-
-<details>
-<summary>Avisos extra</summary>
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
+| Horas de la semana | Muestra el total de horas de la semana junto al semáforo de carga. | Sí, No | Sí |
+| Frases frecuentes | Textos personales que se insertan con un toque en las observaciones del reporte. | Crear, editar, borrar | Ninguna |
 | Resumen «Mi día» | Al abrir la app por la mañana muestra las clases de hoy y los reportes pendientes. | Sí, No | Sí |
-| Agrupar avisos | Junta avisos del mismo tipo (por ejemplo, «3 mensajes nuevos»). | Sí, No | Sí |
-
-</details>
-
----
-
-## Versión 1.6.2 — Update, Minor (Planning)
-
-*Apunte: privacidad y sesiones; planeada para después de la 1.6.1.*
-
-> [!NOTE]
-> Esta versión está en espera. Va al final porque toca el login con token y lo que ven los demás, y para entonces la base de configuración ya estará probada.
-
-### Privacidad y sesiones
-
-| Opción | Qué hace | Opciones | Por defecto |
-| --- | --- | --- | --- |
-| Modo discreto | Oculta los montos hasta tocarlos. Útil si se abre la app frente a otras personas. | Sí, No | No |
-| Estado «en línea» | Muestra u oculta a los demás si estás conectado. | Visible, Oculto | Visible |
-| Confirmación de lectura («visto») | Si se apaga, los demás no ven cuándo leíste sus mensajes y tú tampoco ves cuándo leen los tuyos. | Sí, No | Sí |
-| Cerrar sesión por inactividad | Cierra la sesión si no se usa la app por un tiempo. | 15, 30 o 60 minutos, Nunca | Nunca |
-| Sesiones abiertas | Muestra en qué dispositivos está abierta la cuenta y permite cerrar las demás. | — | — |
+| Alto contraste | Aumenta el contraste de textos y bordes. | Sí, No | No |
+| Botones grandes | Lleva botones y casillas a 44 × 44 píxeles para tocarlos mejor en el celular. Aunque esté apagado, todo mide al menos 24 × 24 (WCAG 2.2). | Sí, No | No |
+| Actualización automática | Cada cuánto la app busca cambios nuevos. Menos seguido gasta menos datos y menos ejecuciones de Apps Script. | Cada 30 segundos, 1 minuto, 5 minutos, Solo manual | Cada 1 minuto |
+| Modo ligero | Apaga animaciones y mascota y carga las cosas a medida que se necesitan. Pensado para celulares lentos. | Sí, No | No |
 
 ### Opciones de developer
 - **Solo para el rol Developer:** una sección de Configuración que los demás roles no ven.
@@ -790,6 +606,59 @@ La casilla de confirmación del tiempo adicional no cambia y no se puede tocar d
   - atajo al modo prueba y al panel de soporte.
 - **Sin dinero:** como en el resto de la app, nada relacionado con montos.
 
+---
+
+## Versión 1.10 — Update, Minor (Backlog)
+
+*Apunte: personalización; solo si alguien la pide.*
+
+### Personalización
+- **Apariencia:** color de acento, fondo, esquinas, densidad, tipo de modo oscuro (gris oscuro o negro puro), mascota, animaciones y confeti.
+- **Texto:** tipo de letra, espacio entre líneas y formatos de fecha y hora.
+- **Navegación:** pestaña al abrir, orden de pestañas, ocultar pestañas, posición de las pestañas en el celular y pestañas solo con ícono.
+- **Herramientas:** perfiles rápidos (Estándar, Lectura cómoda, Ahorro de datos, Concentración, Compacto), buscador de opciones, «Ver solo lo que cambié», exportar e importar la configuración y atajos de teclado.
+- **Otros:** agrupar avisos, modo discreto (montos ocultos hasta tocarlos), zona horaria, subrayar enlaces, ayudas y confirmaciones extra.
+
+---
+
+## Futuro — Update, Major (Backlog)
+
+*Apunte: portal de clientes y chat renovado; solo si la app pasa a ser una aplicación o una web pública para clientes.*
+
+> [!NOTE]
+> Hoy el chat casi no se usa. Tiene sentido cuando existan clientes con su propio usuario.
+
+### Portal de clientes
+- **Nuevo rol Cliente:** cada cliente tiene su propio usuario.
+- **Petición de clases:** el cliente envía una petición de clase desde la app.
+
+### Chat renovado
+- **Más fluido y dinámico:** que los mensajes lleguen y se vean más rápido, con una experiencia más parecida a la de las apps de mensajería que ya usan los profes.
+- **Adjuntos:** enviar audios (notas de voz), fotos, videos y archivos.
+- **Apodos:** cada usuario puede ponerle un apodo a sus contactos. Son personales: solo los ve quien los puso.
+- **Nombres de grupos:** los chats grupales tienen nombre. Pueden cambiarlo el que creó el grupo (owner), cualquier administrador o quien el owner o un administrador autorice.
+- **Mejora general:** revisar toda la función para que se use de verdad en el día a día de la agencia.
+- **Optimización fuerte:** que el chat cargue y consuma menos, sin hacer más lenta el resto de la app.
+
+### Opciones del chat
+- **Envío:** Enter envía o Ctrl + Enter envía.
+- **Datos:** fotos y videos automáticos o solo al tocarlos.
+- **Lectura:** tamaño de los mensajes, vista previa, orden de la lista y hora en cada mensaje.
+- **Notas de voz:** velocidad 1×, 1.5× o 2×.
+- **Organización:** silenciar chats, fijar chats, respuestas rápidas y «Mis apodos».
+- **Privacidad:** estado «en línea» y confirmación de lectura («visto»). Si se apaga el «visto», tampoco se ve el de los demás.
+
+<details>
+<summary>Por definir</summary>
+
+- Si las peticiones de clase las aprueba Administración y qué datos pide.
+- Qué ve un cliente de sus clases, pagos y profesores.
+- Tamaño máximo de cada audio, foto, video y archivo.
+- Dónde se guardan los adjuntos (por ejemplo, una carpeta privada de Drive) y quién puede verlos.
+- Cuánto tiempo se conservan los mensajes y adjuntos.
+- Qué tan «en vivo» puede ser el chat dentro de los límites de Google Apps Script.
+
+</details>
 
 ---
 
