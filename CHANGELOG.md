@@ -13,8 +13,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.4](#versión-14--opening-public-old) | Opening, public | Old |
 | [1.5](#versión-15--update-rework--hotfixes-major-old) | Update, Rework & Hotfixes, Major | Old |
 | [1.5.1](#versión-151--update--hotfix-minor-superseded) | Update & Hotfix, Minor | Superseded |
-| [1.5.12](#versión-152--update--hotfix-minor-active) | Update & Hotfix, Minor | Old |
-| [1.5.2](#versión-153--update-minor-in-progress) | Update, Minor | Active |
+| [1.5.11](#versión-1511--update--hotfix-minor-old) | Update & Hotfix, Minor | Old |
+| [1.5.2](#versión-152--update-minor-active) | Update, Minor | Active |
 
 ## Leyenda
 
@@ -382,7 +382,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ## Versión 1.5.1 — Update & Hotfix, Minor (Superseded)
 
-*Apunte: paquetes mixtos, «Mis alumnos», carga semanal y programación de la agencia. Reemplazada por la 1.5.2 antes de publicarse.*
+*Apunte: paquetes mixtos, «Mis alumnos», carga semanal y programación de la agencia. Reemplazada por la 1.5.11 antes de publicarse.*
 
 ### Paquetes mixtos
 - **Nuevo:** modalidad `Mixta` en «Vender paquete», con clases y duración propias para la parte presencial y para la virtual.
@@ -408,7 +408,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.5.2 — Update & Hotfix, Minor (Active)
+## Versión 1.5.11 — Update & Hotfix, Minor (Old)
 
 *Apunte: reemplaza a la 1.5.1 e incluye todo lo de ella; semáforo más estricto y formularios más simples.*
 
@@ -435,12 +435,12 @@ Las versiones van de la más antigua a la más nueva.
 - **Nuevo:** casilla «Ingresar solo las horas de cada modalidad». Sin marcar se usa clases × duración; marcada se escriben directamente las horas presenciales y virtuales.
 
 ### Notas técnicas
-- `APP_VERSION` pasa de `1.5.1` a `1.5.2`.
+- En el código, `APP_VERSION` quedó como `1.5.2` (número interno anterior a la renumeración).
 - Los alumnos nuevos guardan el nombre completo en la columna `nombres`, y `apellidos` queda vacía.
 
 ---
 
-## Versión 1.5.3 — Update, Minor (In progress)
+## Versión 1.5.2 — Update, Minor (Active)
 
 *Apunte: el changelog se publica en GitHub y la app lo muestra.*
 
@@ -454,7 +454,7 @@ Las versiones van de la más antigua a la más nueva.
 - **Nuevo:** `README.md` con la descripción del portal y `CHANGELOG.md` en el repositorio.
 
 ### Notas técnicas
-- `APP_VERSION` pasa de `1.5.2` a `1.5.3`.
+- En el código, `APP_VERSION` quedó como `1.5.3`; se alinea con este changelog en la próxima versión.
 - La dirección se arma por partes para no escribir `//` dentro de un texto:
 
   ```js
