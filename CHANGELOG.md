@@ -466,7 +466,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ## Versión 1.6 — Update, Major (In progress)
 
-*Apunte: clases y paquetes grupales, chat renovado y ajustes tras usar la 1.5.2; en planificación, todavía sin código.*
+*Apunte: clases y paquetes grupales, chat renovado, configuración personal y ajustes tras usar la 1.5.2; en planificación, todavía sin código.*
 
 > [!NOTE]
 > Esta versión se está planeando. Lo de abajo es la idea acordada hasta ahora y puede cambiar antes de empezar a programarla.
@@ -506,6 +506,142 @@ Las versiones van de la más antigua a la más nueva.
 - Dónde se guardan los adjuntos (por ejemplo, una carpeta privada de Drive) y quién puede verlos.
 - Cuánto tiempo se conservan los mensajes y adjuntos.
 - Qué tan «en vivo» puede ser el chat dentro de los límites de Google Apps Script.
+
+</details>
+
+### Configuración personal
+- **Nuevo:** un botón con engranaje (⚙) en la barra superior abre la pestaña **Configuración**.
+- **Todo es personal:** cada cambio afecta solo a quien lo hace. No cambia nada para los demás ni da acceso a nada que su rol no permita ver.
+- **Fácil de entender:** cada opción tiene un nombre claro, una línea que explica qué hace y su valor por defecto. Si la opción es visual, muestra una vista previa en vivo.
+- **Buscador:** escribir, por ejemplo, «letra» o «sonido» filtra las opciones al momento.
+- **Se guarda solo:** no hay botón de guardar; aparece un aviso breve de «Guardado».
+- **Restablecer:** cada sección tiene «Restablecer esta sección» y al final está «Restablecer todo», ambos con confirmación.
+- **Según el rol:** cada usuario ve solo las opciones de las funciones que usa. Por ejemplo, el Developer no ve opciones relacionadas con dinero.
+
+<details>
+<summary>Apariencia</summary>
+
+| Opción | Qué hace | Opciones | Por defecto |
+| --- | --- | --- | --- |
+| Tema | Cambia los colores de toda la app. | Claro, Oscuro, Automático (según el celular o la computadora) | Automático |
+| Color de acento | Cambia el color de botones, pestañas activas y enlaces. | Verde de la marca y una paleta de colores | Verde de la marca |
+| Fondo | Cambia el fondo detrás de las tarjetas. | Liso, Suave con textura | Liso |
+| Esquinas | Cambia la forma de tarjetas y botones. | Redondeadas, Rectas | Redondeadas |
+| Densidad | Cambia el espacio entre elementos; «Compacta» muestra más cosas en pantalla. | Cómoda, Compacta | Cómoda |
+| Mascota | Muestra u oculta la mascota en los momentos clave. | Sí, No | Sí |
+| Animaciones | Controla los movimientos de la interfaz y el confeti. | Todas, Reducidas, Ninguna | Todas |
+
+</details>
+
+<details>
+<summary>Texto y lectura</summary>
+
+| Opción | Qué hace | Opciones | Por defecto |
+| --- | --- | --- | --- |
+| Tamaño de letra | Agranda o achica todo el texto de la app. | Pequeña (90 %), Normal (100 %), Grande (115 %), Muy grande (130 %) | Normal |
+| Tipo de letra | Cambia la fuente. | Estándar, Alta legibilidad | Estándar |
+| Espacio entre líneas | Separa más las líneas para leer con menos esfuerzo. | Normal, Amplio | Normal |
+| Formato de hora | Cómo se muestran las horas. | 12 h (3:00 p. m.), 24 h (15:00) | 12 h |
+| Formato de fecha | Cómo se muestran las fechas. | 01/12/2026, 1 dic 2026, martes 1 de diciembre | 1 dic 2026 |
+
+</details>
+
+<details>
+<summary>Inicio y navegación</summary>
+
+| Opción | Qué hace | Opciones | Por defecto |
+| --- | --- | --- | --- |
+| Pestaña al abrir | Pestaña que aparece primero al entrar a la app. | Cualquier pestaña disponible para el rol | Según el rol |
+| Orden de pestañas | Reordena las pestañas arrastrándolas. | Orden libre | Orden actual |
+| Ocultar pestañas | Esconde las pestañas que no se usan. Las necesarias para trabajar no se pueden ocultar. | Sí o No por pestaña | Ninguna oculta |
+| Primer día de la semana | Día con el que empieza la semana en el calendario. | Lunes, Domingo | Lunes |
+
+</details>
+
+<details>
+<summary>Calendario y clases</summary>
+
+| Opción | Qué hace | Opciones | Por defecto |
+| --- | --- | --- | --- |
+| Vista al abrir | Cómo se muestra «Mis clases» al entrar. | Día, Semana, Lista | Semana |
+| Horario visible | Rango de horas que muestra el calendario. | Desde 6:00 hasta 23:00, en pasos de 1 hora | 7:00 a 22:00 |
+| Fines de semana | Muestra u oculta sábado y domingo. | Sí, No | Sí |
+| Semáforo de carga | Muestra el color de carga semanal (verde, amarillo, rojo) en los bordes y nombres. | Sí, No | Sí |
+| Clases canceladas | Muestra las clases canceladas tachadas o las oculta. | Mostrar tachadas, Ocultar | Mostrar tachadas |
+| Colores por modalidad | Distingue presencial y virtual con colores distintos. | Sí, No | Sí |
+
+</details>
+
+<details>
+<summary>Chat</summary>
+
+| Opción | Qué hace | Opciones | Por defecto |
+| --- | --- | --- | --- |
+| Enviar con Enter | Define si Enter envía el mensaje o hace un salto de línea. | Enter envía, Ctrl + Enter envía | Enter envía |
+| Fotos y videos | Define si se cargan solos o solo al tocarlos (ahorra datos). | Automático, Al tocar | Automático |
+| Tamaño de los mensajes | Agranda o achica las burbujas del chat. | Normal, Grande | Normal |
+| Vista previa | Muestra el inicio del último mensaje en la lista de chats. | Sí, No | Sí |
+| Mis apodos | Lista los apodos que puse, para editarlos o borrarlos. | — | — |
+
+</details>
+
+<details>
+<summary>Avisos y sonidos</summary>
+
+| Opción | Qué hace | Opciones | Por defecto |
+| --- | --- | --- | --- |
+| Sonidos | Activa o apaga todos los sonidos de la app. | Sí, No | Sí |
+| Volumen | Volumen de los sonidos. | 0 % a 100 % | 60 % |
+| Avisos por tipo | Elige qué avisos aparecen: mensajes nuevos, clases nuevas, reprogramaciones, reportes pendientes, novedades de versión. | Sí o No por cada tipo | Todos Sí |
+| Contador de no leídos | Muestra el número rojo en las pestañas con novedades. | Sí, No | Sí |
+| No molestar | Silencia sonidos y avisos en un horario. | Desde y hasta (por ejemplo, 22:00 a 7:00) | Apagado |
+
+</details>
+
+<details>
+<summary>Funciones</summary>
+
+Interruptores para encender o apagar funciones opcionales. Las funciones necesarias para trabajar, como reportar clases o la casilla de confirmación del tiempo adicional, no aparecen aquí y no se pueden apagar.
+
+| Opción | Qué hace | Opciones | Por defecto |
+| --- | --- | --- | --- |
+| Novedades al actualizar | Muestra un resumen del changelog la primera vez que se abre una versión nueva. | Sí, No | Sí |
+| Ayudas | Muestra consejos breves la primera vez que se usa una función. | Sí, No | Sí |
+| Confirmaciones extra | Pide confirmar acciones comunes, como cancelar o reprogramar. Las acciones sensibles siempre piden confirmación. | Sí, No | Sí |
+| Atajos de teclado | Activa atajos en computadora (por ejemplo, «/» abre el buscador). | Sí, No | No |
+
+</details>
+
+<details>
+<summary>Accesibilidad</summary>
+
+| Opción | Qué hace | Opciones | Por defecto |
+| --- | --- | --- | --- |
+| Alto contraste | Aumenta el contraste de textos y bordes. | Sí, No | No |
+| Botones grandes | Agranda botones y casillas para tocarlos mejor en el celular. | Sí, No | No |
+| Subrayar enlaces | Subraya todos los enlaces para distinguirlos mejor. | Sí, No | No |
+| Foco visible | Marca claramente dónde estás al navegar con el teclado. | Sí, No | Sí |
+
+</details>
+
+<details>
+<summary>Mi configuración</summary>
+
+| Opción | Qué hace |
+| --- | --- |
+| Exportar | Genera un código con toda la configuración personal para guardarla. |
+| Importar | Pega un código exportado para recuperar la configuración. |
+| Restablecer todo | Vuelve todas las opciones a su valor por defecto, con confirmación. |
+
+</details>
+
+<details>
+<summary>Por definir</summary>
+
+- Dónde se guarda la configuración: en la cuenta (sigue igual en cualquier celular o computadora) o solo en el navegador.
+- Qué secciones entran en la primera entrega de la 1.6 y cuáles quedan para después.
+- Si los avisos pueden salir fuera de la app (correo o notificación del celular), según los límites de Google Apps Script.
+- Lista final de opciones: esta es una propuesta y se pueden quitar o agregar opciones.
 
 </details>
 
