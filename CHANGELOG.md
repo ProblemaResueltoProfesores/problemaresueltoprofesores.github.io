@@ -41,7 +41,7 @@ Las versiones van de la más antigua a la más nueva.
 | **Depured** | Removida por completo del entorno. |
 
 > [!NOTE]
-> Las versiones **0.1 a 1.3.1** se reconstruyeron a partir del código y de las pruebas de la app. El contenido es real, pero el reparto exacto de cada función entre esas versiones es aproximado.
+> Las versiones **0.1 a 1.3.1** se reconstruyeron a partir del código y de las pruebas de la app. No hubo un recuento exacto ni un log exacto de las acciones, se sacó en base a las distintas builds con fallos.
 
 ---
 
