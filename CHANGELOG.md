@@ -466,7 +466,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ## Versión 1.6 — Update, Major (In progress)
 
-*Apunte: clases y paquetes grupales; en planificación, todavía sin código.*
+*Apunte: clases y paquetes grupales, chat renovado y ajustes tras usar la 1.5.2; en planificación, todavía sin código.*
 
 > [!NOTE]
 > Esta versión se está planeando. Lo de abajo es la idea acordada hasta ahora y puede cambiar antes de empezar a programarla.
@@ -490,6 +490,26 @@ Las versiones van de la más antigua a la más nueva.
 - Cómo se ve una clase grupal en el calendario, en «Mis alumnos» y en el reporte del profesor.
 
 </details>
+
+### Chat renovado
+- **Más fluido y dinámico:** que los mensajes lleguen y se vean más rápido, con una experiencia más parecida a la de las apps de mensajería que ya usan los profes.
+- **Adjuntos:** enviar audios (notas de voz), fotos, videos y archivos.
+- **Mejora general:** revisar toda la función para que se use de verdad en el día a día de la agencia.
+- **Optimización fuerte:** que el chat cargue y consuma menos, sin hacer más lenta el resto de la app.
+
+<details>
+<summary>Por definir</summary>
+
+- Tamaño máximo de cada audio, foto, video y archivo.
+- Dónde se guardan los adjuntos (por ejemplo, una carpeta privada de Drive) y quién puede verlos.
+- Cuánto tiempo se conservan los mensajes y adjuntos.
+- Qué tan «en vivo» puede ser el chat dentro de los límites de Google Apps Script.
+
+</details>
+
+### Bugfixes e improvements (por definir)
+- **Por qué:** la 1.5.2 es reciente y todavía no se ha usado lo suficiente. Aquí se irán anotando los errores y las mejoras que aparezcan con el uso diario.
+- **Pendiente:** sin cambios registrados por ahora.
 
 ---
 
