@@ -494,7 +494,8 @@ Las versiones van de la más antigua a la más nueva.
 ### Chat renovado
 - **Más fluido y dinámico:** que los mensajes lleguen y se vean más rápido, con una experiencia más parecida a la de las apps de mensajería que ya usan los profes.
 - **Adjuntos:** enviar audios (notas de voz), fotos, videos y archivos.
-- **Apodos y nombres de grupos:** poner apodos a los contactos y nombres a los chats grupales.
+- **Apodos:** cada usuario puede ponerle un apodo a sus contactos. Son personales: solo los ve quien los puso.
+- **Nombres de grupos:** los chats grupales tienen nombre. Pueden cambiarlo el que creó el grupo (owner), cualquier administrador o quien el owner o un administrador autorice.
 - **Mejora general:** revisar toda la función para que se use de verdad en el día a día de la agencia.
 - **Optimización fuerte:** que el chat cargue y consuma menos, sin hacer más lenta el resto de la app.
 
@@ -505,7 +506,6 @@ Las versiones van de la más antigua a la más nueva.
 - Dónde se guardan los adjuntos (por ejemplo, una carpeta privada de Drive) y quién puede verlos.
 - Cuánto tiempo se conservan los mensajes y adjuntos.
 - Qué tan «en vivo» puede ser el chat dentro de los límites de Google Apps Script.
-- Quién puede cambiar el nombre de un grupo y si el apodo de un contacto lo ve solo quien lo puso o todos.
 
 </details>
 
