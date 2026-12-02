@@ -436,7 +436,7 @@ Las versiones van de la más antigua a la más nueva.
 - **Nuevo:** casilla «Ingresar solo las horas de cada modalidad». Sin marcar se usa clases × duración; marcada se escriben directamente las horas presenciales y virtuales.
 
 ### Notas técnicas
-- En el código, `APP_VERSION` quedó como `1.5.2` (número interno anterior a la renumeración).
+- En el código, `APP_VERSION` quedó como `1.5.11` (número interno anterior a la renumeración).
 - Los alumnos nuevos guardan el nombre completo en la columna `nombres`, y `apellidos` queda vacía.
 
 ---
@@ -455,7 +455,7 @@ Las versiones van de la más antigua a la más nueva.
 - **Nuevo:** `README.md` con la descripción del portal y `CHANGELOG.md` en el repositorio.
 
 ### Notas técnicas
-- En el código, `APP_VERSION` quedó como `1.5.3`; se alinea con este changelog en la próxima versión.
+- En el código, `APP_VERSION` quedó como `1.5.2`; se alinea con este changelog en la próxima versión.
 - La dirección se arma por partes para no escribir `//` dentro de un texto:
 
   ```js
