@@ -14,7 +14,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.5](#versión-15--update-rework--hotfixes-major-old) | Update, Rework & Hotfixes, Major | Old |
 | [1.5.1](#versión-151--update--hotfix-minor-superseded) | Update & Hotfix, Minor | Superseded |
 | [1.5.11](#versión-1511--update--hotfix-minor-old) | Update & Hotfix, Minor | Old |
-| [1.5.2](#versión-152--update-minor-active) | Update, Minor | Active |
+| [1.5.2](#versión-152--update-minor-old) | Update, Minor | Old |
+| [1.5.3](#versión-153--hotfix-minor-active) | Hotfix, Minor | Active |
 | [1.5.x](#versión-15x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.6](#versión-16--update-major-in-progress) | Update, Major | In progress |
 | [1.7](#versión-17--update-minor-planning) | Update, Minor | Planning |
@@ -29,7 +30,7 @@ Las versiones van de la más antigua a la más nueva.
 
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
-| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `1.5.x` agrupa parches que aún no tienen número. | `1.5.2`, `1.10` |
+| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `1.5.x` agrupa parches que aún no tienen número. | `1.5.3`, `1.10` |
 | **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
@@ -450,7 +451,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.5.2 — Update, Minor (Active)
+## Versión 1.5.2 — Update, Minor (Old)
 
 *Apunte: el changelog se publica en GitHub y la app lo muestra.*
 
@@ -473,16 +474,42 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
+## Versión 1.5.3 — Hotfix, Minor (Active)
+
+*Apunte: registro de errores para encontrar la causa de los fallos; publicada el 3 de diciembre de 2026.*
+
+### Por qué
+- **Subió el porcentaje de errores:** en Apps Script pasó de 0.3 % a 1.05 % (últimos 7 días). Fueron 46 errores de 4.365 ejecuciones.
+- **Casi todos en un solo bloque:** 36 ocurrieron el 2 de diciembre entre la 1:20 p. m. y las 4:02 p. m., en su mayoría en las consultas automáticas del chat y del estado de avisos. También fallaron un cierre de sesión y dos cargas de datos.
+- **Sin mensaje de error:** esas ejecuciones duraron 0 segundos, es decir, fallaron antes de llegar a nuestro código, y la app ignoraba esos fallos sin anotarlos. No había forma de saber la causa.
+
+### Nuevo
+- **Hoja «Errores»:** cada llamada al servidor que falla queda anotada con la fecha, el usuario y su rol, la función, el mensaje de error, cuánto tardó, si la app estaba en segundo plano, si había conexión, el dispositivo y la versión de la app.
+- **No se pierde nada:** si el aviso del error tampoco se puede enviar, queda guardado en el navegador (hasta 30) y se envía con la siguiente llamada que funcione.
+- **Con límites:** máximo 20 errores por envío, mensajes de hasta 300 caracteres, y la hoja no pasa de 3000 filas (borra las 500 más antiguas).
+- **Sin cambios para el usuario:** los mensajes de error se ven igual que antes y el registro nunca interrumpe la app.
+
+### Notas técnicas
+- `nuevo_apiLogErrores(token, items)` en `nuevo_roles.gs`: nunca lanza error; si la sesión no es válida, anota «(sin sesión)»; escribe siempre en el archivo real, también en modo prueba. La hoja se crea sola con el primer error.
+- `runGAS` se envuelve en `nuevo_v15.html` para anotar cada fallo sin cambiar lo que recibe quien llama.
+- `APP_VERSION` pasa a `1.5.3`. Publicada como versión 15 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 14 nuevas del registro de errores y 302 de las anteriores, todas aprobadas.
+
+### Siguiente paso
+- Con los primeros registros de la hoja «Errores» se decide la corrección, que saldría como 1.5.4.
+
+---
+
 ## Versión 1.5.x — Hotfix, Minor (Standby)
 
-*Apunte: parches de emergencia sobre la 1.5.2; solo se publican si aparece un bug.*
+*Apunte: parches de emergencia sobre la 1.5.3; solo se publican si aparece un bug.*
 
 > [!NOTE]
-> No tiene contenido planeado. Si aparece un error en la 1.5.2, se arregla y se publica como 1.5.3, 1.5.4…, sin esperar a la 1.6.
+> No tiene contenido planeado. Si aparece un error en la 1.5.3, se arregla y se publica como 1.5.4, 1.5.5…, sin esperar a la 1.6.
 
 ### Bugfixes e improvements
-- **Por qué:** la 1.5.2 es reciente y todavía no se ha usado lo suficiente. Aquí se irán anotando los errores y las mejoras que aparezcan con el uso diario.
-- **Pendiente:** sin cambios registrados por ahora.
+- **Por qué:** la 1.5.2 y la 1.5.3 son recientes y todavía no se han usado lo suficiente. Aquí se irán anotando los errores y las mejoras que aparezcan con el uso diario.
+- **Pendiente:** corregir los fallos de las consultas automáticas (chat y estado de avisos) cuando la hoja «Errores» de la 1.5.3 muestre la causa.
 
 ---
 
