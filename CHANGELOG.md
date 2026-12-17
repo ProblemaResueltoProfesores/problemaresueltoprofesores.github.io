@@ -16,8 +16,9 @@ Las versiones van de la más antigua a la más nueva.
 | [1.5.11](#versión-1511--update--hotfix-minor-old) | Update & Hotfix, Minor | Old |
 | [1.5.2](#versión-152--update-minor-old) | Update, Minor | Old |
 | [1.5.3](#versión-153--hotfix-minor-old) | Hotfix, Minor | Old |
-| [1.5.x](#versión-15x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.6](#versión-16--update--rework-major-active) | Update & Rework, Major | Active |
+| [1.6](#versión-16--update--rework-major-superseded) | Update & Rework, Major | Superseded |
+| [1.6.1](#versión-161--update-minor-active) | Update, Minor | Active |
+| [1.6.x](#versión-16x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.7](#versión-17--update-minor-in-progress) | Update, Minor | In progress |
 | [1.8](#versión-18--update-minor-backlog) | Update, Minor | Backlog |
 | [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
@@ -30,7 +31,7 @@ Las versiones van de la más antigua a la más nueva.
 
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
-| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `1.5.x` agrupa parches que aún no tienen número. | `1.5.3`, `1.10` |
+| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.6.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
 | **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
@@ -500,20 +501,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.5.x — Hotfix, Minor (Standby)
-
-*Apunte: parches de emergencia sobre la 1.5.3; solo se publican si aparece un bug.*
-
-> [!NOTE]
-> No tiene contenido planeado. Si aparece un error en la 1.5.3, se arregla y se publica como 1.5.4, 1.5.5…, sin esperar a la 1.6.
-
-### Bugfixes e improvements
-- **Por qué:** la 1.5.2 y la 1.5.3 son recientes y todavía no se han usado lo suficiente. Aquí se irán anotando los errores y las mejoras que aparezcan con el uso diario.
-- **Pendiente:** corregir los fallos de las consultas automáticas (chat y estado de avisos) cuando la hoja «Errores» de la 1.5.3 muestre la causa.
-
----
-
-## Versión 1.6 — Update & Rework, Major (Active)
+## Versión 1.6 — Update & Rework, Major (Superseded)
 
 *Apunte: clases y paquetes grupales, y una app con más vida sin quitar nada; publicada el 17 de diciembre de 2026.*
 
@@ -557,10 +545,41 @@ Las versiones van de la más antigua a la más nueva.
 <details>
 <summary>Fuera de esta versión</summary>
 
-- Clases grupales que se repiten cada semana: por ahora se programan una por una.
+- Clases grupales que se repiten cada semana: se programaban una por una. Llegaron en la 1.6.1.
 - Botón magnético e inclinación de tarjetas: se probaron y se quitaron porque eran demasiado.
 
 </details>
+
+---
+
+## Versión 1.6.1 — Update, Minor (Active)
+
+*Apunte: clases grupales que se repiten cada semana; publicada el 17 de diciembre de 2026.*
+
+### Clases grupales semanales
+- **Nuevo:** en Programar → «Clase grupal» aparece «Repetir cada semana», igual que en las clases individuales. Se eligen uno o más días por semana, cada uno con su hora, duración y modalidad.
+- **¿Hasta cuándo?:** hasta una fecha, después de cierto número de sesiones o al agotar las horas del paquete grupal. En este último caso, la serie para cuando al alumno con menos horas ya no le alcanzan.
+- **Vista previa:** «Ver sesiones» muestra las fechas antes de programar. Si en alguna fecha el profesor o algún alumno ya tiene clase, la marca como cruce con el nombre del alumno, y se puede saltar esa fecha.
+- **Cada fecha es una clase grupal completa:** una tarjeta por clase en el calendario, con los alumnos activos del grupo, el precio por alumno y el pago al profesor una sola vez.
+- **Editar o eliminar:** al cambiar o eliminar una clase grupal de una serie, se puede aplicar a «Solo esta sesión», «Esta y las siguientes» o «Toda la serie». El cambio llega a todos los alumnos de cada clase y se puede cambiar también el precio por alumno y el pago al profesor.
+- **Numeración:** «sesión 2 de 8» cuenta clases, no alumnos.
+- **Sin cambios:** las series individuales funcionan igual que antes.
+
+### Notas técnicas
+- `nuevo_series.gs`: la serie acepta `grupo_id`. Cada fecha crea una clase grupal (una fila por alumno activo, mismo `sesion_id`) y todas sus filas se enlazan a la serie en «Series_Clases».
+- La hoja «Series» suma la columna `ID_Grupo` (se agrega sola).
+- Editar o eliminar en bloque toma siempre la clase grupal completa. En una clase grupal se mantienen sus propios precios, salvo que se cambien en el formulario.
+- `APP_VERSION` pasa a `1.6.1`. Publicada como versión 17 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 25 nuevas y 402 de las anteriores, todas aprobadas.
+
+---
+
+## Versión 1.6.x — Hotfix, Minor (Standby)
+
+*Apunte: parches de emergencia sobre la 1.6.1; solo se publican si aparece un bug.*
+
+> [!NOTE]
+> No tiene contenido planeado. Si aparece un error en la 1.6.1, se arregla y se publica como 1.6.2, 1.6.3…, sin esperar a la 1.7. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.7.x).
 
 ---
 
