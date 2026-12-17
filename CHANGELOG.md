@@ -15,10 +15,10 @@ Las versiones van de la más antigua a la más nueva.
 | [1.5.1](#versión-151--update--hotfix-minor-superseded) | Update & Hotfix, Minor | Superseded |
 | [1.5.11](#versión-1511--update--hotfix-minor-old) | Update & Hotfix, Minor | Old |
 | [1.5.2](#versión-152--update-minor-old) | Update, Minor | Old |
-| [1.5.3](#versión-153--hotfix-minor-active) | Hotfix, Minor | Active |
+| [1.5.3](#versión-153--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.5.x](#versión-15x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.6](#versión-16--update-major-in-progress) | Update, Major | In progress |
-| [1.7](#versión-17--update-minor-planning) | Update, Minor | Planning |
+| [1.6](#versión-16--update--rework-major-active) | Update & Rework, Major | Active |
+| [1.7](#versión-17--update-minor-in-progress) | Update, Minor | In progress |
 | [1.8](#versión-18--update-minor-backlog) | Update, Minor | Backlog |
 | [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
 | [1.10](#versión-110--update-minor-backlog) | Update, Minor | Backlog |
@@ -474,7 +474,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.5.3 — Hotfix, Minor (Active)
+## Versión 1.5.3 — Hotfix, Minor (Old)
 
 *Apunte: registro de errores para encontrar la causa de los fallos; publicada el 3 de diciembre de 2026.*
 
@@ -513,41 +513,63 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.6 — Update, Major (In progress)
+## Versión 1.6 — Update & Rework, Major (Active)
 
-*Apunte: clases y paquetes grupales; en planificación, todavía sin código.*
+*Apunte: clases y paquetes grupales, y una app con más vida sin quitar nada; publicada el 17 de diciembre de 2026.*
 
-> [!NOTE]
-> Esta versión se está planeando. Lo de abajo es la idea acordada hasta ahora y puede cambiar antes de empezar a programarla.
+### Clases y paquetes grupales
+- **Grupos:** nueva sección en Alumnos para crear, editar y eliminar grupos de 2 a 6 alumnos, con profesor, modalidad, materia, precio por hora para cada alumno y pago por hora al profesor. Solo Administración los maneja. Cada alumno muestra la etiqueta de su grupo (también en «Mis alumnos»).
+- **Precio por alumno:** cada familia paga su parte y Administración pone el precio.
+- **Paquete grupal:** al vender un paquete se elige «Un alumno» o «Un grupo». Para un grupo se crea un paquete igual para cada alumno activo (mismo precio y mismas horas).
+- **Horas separadas:** las horas de un paquete grupal solo las usan las clases grupales, y las de un paquete individual solo las individuales.
+- **Programar:** «Clase individual» o «Clase grupal». La grupal puede ir con paquete grupal o suelta (se cobra a cada alumno el mismo precio por hora). El pago al profesor viene del grupo y se puede cambiar en cada clase.
+- **Pago al profesor:** una sola vez por clase, sin importar cuántos alumnos asistan.
+- **Asistencia:** al reportar, el profesor marca quién asistió. Si un alumno falta, igual se le cobra y se le descuentan las horas, porque la clase se dictó. Administración puede corregir la asistencia o «perdonar la falta»: así no se cobra ni se descuenta.
+- **Una clase, una tarjeta:** en el calendario, el inicio, la agenda y las planillas, la clase grupal se ve una sola vez, con ícono de grupo, nombre y número de alumnos. Las alertas tampoco se repiten por alumno.
+- **Toda la clase a la vez:** editar, reportar, cancelar, reprogramar, deshacer, tiempo adicional, aprobar o rechazar y eliminar se aplican a todos los alumnos de la clase. El tiempo adicional se cobra a cada alumno presente y se le paga una vez al profesor.
+- **Cruces:** se revisa al profesor y a cada alumno contra sus otras clases; si alguno choca, no se crea nada.
+- **Alumnos inactivos:** no reciben clases ni paquetes nuevos del grupo. Con menos de 2 alumnos activos, la clase grupal no se puede crear.
+- **Sin cambios de permisos:** los profesores siguen sin ver precios de clientes.
 
-### Paquetes grupales
-- **Nuevo:** paquetes para un grupo de alumnos, con el precio que pone Administración.
-- **Al programar:** se puede elegir un paquete grupal para la clase.
-- **Remuneración del profesor:** la define Administración, en la mayoría de los casos a mano.
+### Rediseño
+- **Colores:** los grises salen del verde de la marca, en modo claro y oscuro (el oscuro es un poco más verdoso). Sombras teñidas, no negras, y degradados más suaves sobre las imágenes.
+- **Arreglo del modo claro:** desde la 1.5, los avisos y los bloques de carga no tenían color de fondo. Ya lo tienen.
+- **Pestañas:** una «píldora» se desliza hasta la pestaña elegida. En celular, la barra se desliza de lado con los bordes difuminados.
+- **Carga:** los bloques grises de carga se funden con el contenido real, sin saltos.
+- **Ventanas:** se abren desde el punto donde se hizo clic.
+- **Buscadores:** en Alumnos y Mis alumnos, la lupa se abre como barra al usarla. En celular siempre está abierta.
+- **Interruptores:** las opciones de sí o no son interruptores: «Repetir cada semana», «Ingresar el total de horas directamente», «Developer» y «Mostrar mi celular / mi correo a los demás profesores».
+- **Mantener para confirmar:** en las acciones que no se pueden deshacer (eliminar, cancelar, archivar), el botón se mantiene presionado un segundo; con teclado, se mantiene Enter. Si se suelta antes, no pasa nada.
+- **Botón que carga:** mientras el servidor responde, el botón muestra una barra de progreso, también al iniciar sesión.
+- **Check al guardar:** un check que se llena al guardar un reporte de clase o un pago.
+- **Botones:** crecen un poco al pasar el cursor (solo en computadora). Nada más se mueve ni se inclina.
+- **Detalles:** botones siempre en una línea, avisos con la palabra «Urgente», «Atención» o «Listo» además del color, números alineados en tablas y montos, y un borde visible al moverse con el teclado.
+- **Reducir movimiento:** si el dispositivo lo tiene activado, no hay animaciones.
+- **Portal:** al compartir el enlace (por ejemplo, en WhatsApp) aparece una imagen de vista previa con el logo y la mascota.
 
-### Clases grupales sueltas
-- **Nuevo:** programar una clase grupal que no forma parte de ningún paquete.
-- **Precio igual para todos:** Administración pone el precio por hora y se replica a cada alumno de la clase.
+### Notas técnicas
+- **Archivos nuevos:** `nuevo_grupos.gs` (servidor de grupales) y `nuevo_v16.html` (rediseño e interfaz de grupales). También cambian `Código.gs`, `Index.html` y `nuevo_roles.gs`.
+- **Hoja nueva «Grupos»** y columnas nuevas: `grupo_id` en Paquetes; `grupo_id`, `sesion_id`, `grupo_principal` y `asistencia` en Clases. Se crean solas la primera vez que se abre la 1.6.
+- **Cómo se guarda una clase grupal:** una fila por alumno con el mismo `sesion_id`. Así cada alumno conserva su cobro, sus paquetes, su saldo y su historial como siempre. El pago del profesor va solo en la fila con `grupo_principal`.
+- `APP_VERSION` pasa a `1.6`. Publicada como versión 16 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 86 nuevas (grupales y rediseño) y 316 de las anteriores, todas aprobadas.
 
 <details>
-<summary>Por definir</summary>
+<summary>Fuera de esta versión</summary>
 
-- Si el precio del paquete grupal es por alumno o por todo el grupo.
-- Qué pasa con el cobro y las horas del paquete si un alumno falta a una clase grupal.
-- Si la remuneración del profesor es por clase o por hora, y si cambia según cuántos alumnos asisten.
-- Si hay un número máximo de alumnos por clase grupal.
-- Cómo se ve una clase grupal en el calendario, en «Mis alumnos» y en el reporte del profesor.
+- Clases grupales que se repiten cada semana: por ahora se programan una por una.
+- Botón magnético e inclinación de tarjetas: se probaron y se quitaron porque eran demasiado.
 
 </details>
 
 ---
 
-## Versión 1.7 — Update, Minor (Planning)
+## Versión 1.7 — Update, Minor (In progress)
 
-*Apunte: que no se pierdan reportes ni datos; planeada para después de la 1.6.*
+*Apunte: que no se pierdan reportes ni datos; siguiente versión después de la 1.6.*
 
 > [!NOTE]
-> Esta versión está en espera hasta que termine la 1.6. Llega como funciones con valores por defecto, sin pantalla de opciones (esa llega más adelante).
+> Es la siguiente versión; todavía sin código. Llega como funciones con valores por defecto, sin pantalla de opciones (esa llega más adelante).
 
 ### Reportes
 - **Borrador automático:** el reporte se guarda mientras se escribe. Si se cierra la app o se corta el internet, no se pierde.
