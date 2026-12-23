@@ -17,7 +17,7 @@ Las versiones van de la más antigua a la más nueva.
 | [1.5.2](#versión-152--update-minor-old) | Update, Minor | Old |
 | [1.5.3](#versión-153--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.6](#versión-16--update--rework-major-superseded) | Update & Rework, Major | Superseded |
-| [1.6.1](#versión-161--update-minor-superseded) | Update, Minor | Superseded |
+| [1.6.1](#versión-161--update-minor-superseded) | Update, Minor | Old |
 | [1.6.2](#versión-162--hotfix-minor-active) | Hotfix, Minor | Active |
 | [1.6.x](#versión-16x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.7](#versión-17--update-minor-in-progress) | Update, Minor | In progress |
@@ -553,7 +553,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.6.1 — Update, Minor (Superseded)
+## Versión 1.6.1 — Update, Minor (Old)
 
 *Apunte: clases grupales que se repiten cada semana; publicada el 17 de diciembre de 2026 y reemplazada por la 1.6.2.*
 
