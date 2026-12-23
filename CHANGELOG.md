@@ -17,7 +17,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.5.2](#versión-152--update-minor-old) | Update, Minor | Old |
 | [1.5.3](#versión-153--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.6](#versión-16--update--rework-major-superseded) | Update & Rework, Major | Superseded |
-| [1.6.1](#versión-161--update-minor-active) | Update, Minor | Active |
+| [1.6.1](#versión-161--update-minor-superseded) | Update, Minor | Superseded |
+| [1.6.2](#versión-162--hotfix-minor-active) | Hotfix, Minor | Active |
 | [1.6.x](#versión-16x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.7](#versión-17--update-minor-in-progress) | Update, Minor | In progress |
 | [1.8](#versión-18--update-minor-backlog) | Update, Minor | Backlog |
@@ -552,9 +553,9 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.6.1 — Update, Minor (Active)
+## Versión 1.6.1 — Update, Minor (Superseded)
 
-*Apunte: clases grupales que se repiten cada semana; publicada el 17 de diciembre de 2026.*
+*Apunte: clases grupales que se repiten cada semana; publicada el 17 de diciembre de 2026 y reemplazada por la 1.6.2.*
 
 ### Clases grupales semanales
 - **Nuevo:** en Programar → «Clase grupal» aparece «Repetir cada semana», igual que en las clases individuales. Se eligen uno o más días por semana, cada uno con su hora, duración y modalidad.
@@ -574,12 +575,68 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.6.x — Hotfix, Minor (Standby)
+## Versión 1.6.2 — Hotfix, Minor (Active)
 
-*Apunte: parches de emergencia sobre la 1.6.1; solo se publican si aparece un bug.*
+*Apunte: correcciones del análisis general de la app; publicada el 23 de diciembre de 2026.*
 
 > [!NOTE]
-> No tiene contenido planeado. Si aparece un error en la 1.6.1, se arregla y se publica como 1.6.2, 1.6.3…, sin esperar a la 1.7. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.7.x).
+> Se revisó toda la app antes de seguir con la 1.7. Los errores se encontraron en las pruebas: los datos reales se revisaron y no había pagos duplicados, saldos equivocados ni comprobantes con otro monto.
+
+### Nuevo
+- **Alumno que sale de un grupo:** si tiene clases del grupo por venir, la app pregunta si también se le quita de esas clases o si se mantiene en ellas. Al quitarlo no se le cobran; la clase sigue igual para los demás y el profesor cobra lo mismo.
+- **Profesor que pasa a ser solo Administración:** se le puede pagar lo pendiente. Sigue en la planilla, con sus datos de pago, mientras tenga saldo.
+
+### Clases grupales
+- **Eliminar a un alumno:** la clase ya no pierde el pago del profesor cuando el eliminado era el primero de la lista, y el alumno deja de figurar en sus grupos.
+- **Deshacer:** borra también la asistencia, así una falta perdonada antes no se queda sin cobrar después.
+- **Reprogramar:** se puede mover una clase grupal a una hora cercana sin que choque consigo misma, y avisa si cualquiera de sus alumnos tiene un cruce.
+- **Tiempo adicional:** la ventana muestra las tarifas del grupo. El cobro ya se calculaba bien.
+- **Precio:** una clase grupal suelta ya no acepta S/ 0 al editarla.
+
+### Series semanales
+- **Editar varias sesiones:** solo cambia lo que se modificó. La hora, la duración y la modalidad se aplican a las sesiones que tenían el mismo valor; así, una serie de martes a las 4 y jueves a las 6 conserva sus dos horarios.
+- **Cruces:** también se revisan entre las sesiones de la misma serie.
+
+### Pagos y paquetes
+- **Cortes de conexión:** repetir un guardado que falló ya no crea un registro duplicado.
+- **Paquete que cambia de alumno:** su pago se va con él, y ninguno queda con una deuda o un saldo falso.
+- **Estado del paquete:** se recalcula al cambiar su precio o su pago.
+- **Constancias:** salen con el monto actual si el pago se corrigió después de registrar el comprobante.
+
+### Sesión y permisos
+- **Acceso de soporte:** el Developer ve clases, alumnos y usuarios, pero ningún monto, dato bancario, comprobante ni dirección. Esa información ya no sale del servidor.
+- **«Actualizar»:** una falla temporal ya no cierra la sesión, y el aviso de «Datos actualizados» solo sale si de verdad se actualizó.
+- **Cerrar sesión:** la sesión cerrada queda anulada hasta su vencimiento.
+- **Modo prueba:** los contactos de prueba y los reales ya no se mezclan en el chat.
+
+### Otros arreglos
+- Un guardado reciente ya no desaparece de la pantalla por una actualización que venía en camino.
+- Las clases que terminan a medianoche se reportan recién cuando acaban.
+- Una clase que ya pasó a otra fecha solo se puede deshacer.
+- «Historial» de datos de pago abre aunque el nombre lleve apóstrofo.
+- Inicio ya no se sale de la pantalla en celulares angostos.
+- El logotipo indica los formatos que de verdad acepta: PNG, JPG o WebP.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- El identificador de cada operación se da por usado solo si terminó bien, y el navegador lo repite al reintentar con los mismos datos durante 10 minutos.
+- Las sesiones cerradas se guardan en las propiedades del script (`PR_REVOCADOS`), porque la memoria temporal de Google dura 6 horas como máximo y la sesión dura 12.
+- El chat pasa de 3 lecturas de propiedades por consulta a 1, para no acercarse al límite diario de Google cuando haya más usuarios.
+- Con la pestaña oculta, la app deja de consultar el estado de los comprobantes.
+- `APP_VERSION` pasa a `1.6.2`. Publicada como versión 18 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 38 nuevas y 427 de las anteriores, todas aprobadas. Dos pruebas de series se actualizaron a la nueva regla de horarios.
+
+</details>
+
+---
+
+## Versión 1.6.x — Hotfix, Minor (Standby)
+
+*Apunte: parches de emergencia sobre la 1.6.2; solo se publican si aparece un bug.*
+
+> [!NOTE]
+> No tiene contenido planeado. Si aparece un error en la 1.6.2, se arregla y se publica como 1.6.3, 1.6.4…, sin esperar a la 1.7. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.7.x).
 
 ---
 
@@ -591,24 +648,15 @@ Las versiones van de la más antigua a la más nueva.
 > Es la siguiente versión; todavía sin código. Llega como funciones con valores por defecto, sin pantalla de opciones (esa llega más adelante).
 
 ### Reportes
-- **Borrador automático:** el reporte se guarda mientras se escribe. Si se cierra la app o se corta el internet, no se pierde.
-- **Recordatorio de reporte pendiente:** avisa al profesor si falta reportar una clase que ya terminó.
+- **Borrador automático:** el reporte se guarda en el navegador mientras se escribe. Si se cierra la app o se corta el internet, no se pierde.
+- **Recordatorio de reporte pendiente:** avisa al profesor 1 hora después de terminar la clase. Si al día siguiente sigue pendiente, avisa a Administración.
 - **Por qué:** sin reporte no hay planilla ni cobro.
 - **Sin cambios en la confirmación:** la casilla de confirmación del tiempo adicional queda igual.
 
 ### Sesiones
-- **Cerrar sesión por inactividad:** la sesión se cierra sola si la app no se usa por un tiempo.
+- **Cerrar sesión por inactividad:** la sesión se cierra sola si la app no se usa durante 30 minutos (Administración) o 2 horas (profesores).
 - **Sesiones abiertas:** ver en qué dispositivos está abierta la cuenta y cerrar las demás.
 - **Por qué:** la app guarda datos bancarios.
-
-<details>
-<summary>Por definir</summary>
-
-- Cuánto tiempo después de terminar la clase llega el recordatorio, y si también le llega a Administración.
-- Si el borrador se guarda solo en el navegador o en la cuenta (para seguirlo en otro dispositivo).
-- Cuánto tiempo de inactividad cierra la sesión y si es igual para todos los roles.
-
-</details>
 
 ---
 
