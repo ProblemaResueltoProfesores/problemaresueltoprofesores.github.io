@@ -658,6 +658,18 @@ Las versiones van de la más antigua a la más nueva.
 - **Sesiones abiertas:** ver en qué dispositivos está abierta la cuenta y cerrar las demás.
 - **Por qué:** la app guarda datos bancarios.
 
+### Disponibilidad de los profesores
+- **Horario de disponibilidad:** cada profesor podrá registrar en la app los días y las horas en que puede dictar clases.
+
+<details>
+<summary>Por definir</summary>
+
+- Quién ve la disponibilidad de cada profesor, además de él y Administración.
+- Si al programar fuera de ese horario la app solo avisa o no lo permite.
+- Si es un horario semanal fijo o también se pueden marcar excepciones, como feriados o exámenes.
+
+</details>
+
 ---
 
 ## Versión 1.8 — Update, Minor (Backlog)
