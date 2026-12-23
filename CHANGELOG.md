@@ -659,16 +659,11 @@ Las versiones van de la más antigua a la más nueva.
 - **Por qué:** la app guarda datos bancarios.
 
 ### Disponibilidad de los profesores
-- **Horario de disponibilidad:** cada profesor podrá registrar en la app los días y las horas en que puede dictar clases.
-
-<details>
-<summary>Por definir</summary>
-
-- Quién ve la disponibilidad de cada profesor, además de él y Administración.
-- Si al programar fuera de ese horario la app solo avisa o no lo permite.
-- Si es un horario semanal fijo o también se pueden marcar excepciones, como feriados o exámenes.
-
-</details>
+- **Horario semanal:** cada profesor registra en la app los días y las horas en que puede dictar clases.
+- **Ocupado por un periodo:** puede marcarse como ocupado de una fecha a otra, en días y horas fijos. Por ejemplo, lunes y miércoles de 4 a 6 p. m. durante 6 meses, por una clase de horario fijo. Al terminar el periodo, esas horas vuelven a quedar libres solas.
+- **Días sueltos:** también puede marcar días completos en que no puede, como feriados o exámenes.
+- **Al programar:** si la clase cae fuera de su disponibilidad o en un periodo ocupado, la app avisa, pero deja continuar.
+- **Quién la ve:** solo el propio profesor y Administración.
 
 ---
 
