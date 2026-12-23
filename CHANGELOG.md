@@ -20,7 +20,7 @@ Las versiones van de la más antigua a la más nueva.
 | [1.6.1](#versión-161--update-minor-old) | Update, Minor | Old |
 | [1.6.2](#versión-162--hotfix-minor-active) | Hotfix, Minor | Active |
 | [1.6.x](#versión-16x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.7](#versión-17--update-minor-in-progress) | Update, Minor | In progress |
+| [1.7](#versión-17--update-major-in-progress) | Update, Major | In progress |
 | [1.8](#versión-18--update-minor-backlog) | Update, Minor | Backlog |
 | [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
 | [1.10](#versión-110--update-minor-backlog) | Update, Minor | Backlog |
@@ -640,9 +640,9 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.7 — Update, Minor (In progress)
+## Versión 1.7 — Update, Major (In progress)
 
-*Apunte: que no se pierdan reportes ni datos; siguiente versión después de la 1.6.*
+*Apunte: que no se pierdan reportes ni datos, disponibilidad de los profesores y una app más rápida; siguiente versión después de la 1.6.*
 
 > [!NOTE]
 > Es la siguiente versión; todavía sin código. Llega como funciones con valores por defecto, sin pantalla de opciones (esa llega más adelante).
@@ -664,6 +664,14 @@ Las versiones van de la más antigua a la más nueva.
 - **Días sueltos:** también puede marcar días completos en que no puede, como feriados o exámenes.
 - **Al programar:** si la clase cae fuera de su disponibilidad o en un periodo ocupado, la app avisa, pero deja continuar.
 - **Quién la ve:** solo el propio profesor y Administración.
+
+### Velocidad
+- **Guardar más rápido:** cada acción lee la hoja de cálculo muchas más veces de las necesarias. Marcar como realizada una clase de 4 alumnos la lee 19 veces; cada tabla se leerá una sola vez por acción y los cambios se guardarán juntos.
+- **Chat más liviano:** la consulta automática lee 4 tablas aunque no haya mensajes nuevos. Se revisará primero si hay novedades.
+- **Carga inicial:** las imágenes de la mascota viajan dentro de la página. Se cargarán solo cuando se vayan a mostrar.
+- **Respuesta inmediata:** las acciones simples y sin riesgo se verán al instante. Pagos, clases, permisos y eliminaciones siempre esperan la confirmación del servidor.
+- **Privacidad:** los datos personales, bancarios y de dinero no se guardan en la memoria temporal compartida.
+- **Cómo se comprobará:** se medirán los tiempos antes y después de cada mejora, una por una.
 
 ---
 
