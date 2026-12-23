@@ -19,7 +19,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.6](#versión-16--update--rework-major-superseded) | Update & Rework, Major | Superseded |
 | [1.6.1](#versión-161--update-minor-old) | Update, Minor | Old |
 | [1.6.2](#versión-162--hotfix-minor-old) | Hotfix, Minor | Old |
-| [1.7](#versión-17--update-major-active) | Update, Major | Active |
+| [1.7](#versión-17--update-major-old) | Update, Major | Old |
+| [1.7.1](#versión-171--hotfix-minor-active) | Hotfix, Minor | Active |
 | [1.7.x](#versión-17x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.8](#versión-18--update-minor-backlog) | Update, Minor | Backlog |
 | [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
@@ -631,7 +632,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.7 — Update, Major (Active)
+## Versión 1.7 — Update, Major (Old)
 
 *Apunte: reportes que no se pierden, disponibilidad de los profesores, control de sesiones y una app más rápida; publicada el 23 de diciembre de 2026.*
 
@@ -686,12 +687,32 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
+## Versión 1.7.1 — Hotfix, Minor (Active)
+
+*Apunte: reportes de clases antiguas que no se guardaban; publicada el 23 de diciembre de 2026.*
+
+- **Reportar una clase de hace más de 7 días:** «Guardar reporte» no hacía nada ni mostraba un aviso. Ahora se guarda. El error ya estaba en la 1.6.2 y se encontró probando la 1.7 con la app publicada.
+- **Fecha sugerida al reprogramar:** siempre es una fecha futura del mismo día de la semana.
+- **Todos los formularios:** un campo oculto ya no puede impedir que se guarde. Lo que está a la vista se sigue revisando igual.
+- **Series:** en la vista previa, las fechas fuera de la disponibilidad del profesor salen en ámbar, porque son un aviso y no un error.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- La fecha para reprogramar, oculta, quedaba en el pasado, y el navegador bloqueaba el envío del formulario sin decirlo.
+- `APP_VERSION` pasa a `1.7.1`. Publicada como versión 20 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 3 nuevas y 518 de las anteriores, todas aprobadas.
+
+</details>
+
+---
+
 ## Versión 1.7.x — Hotfix, Minor (Standby)
 
-*Apunte: parches de emergencia sobre la 1.7; solo se publican si aparece un bug.*
+*Apunte: parches de emergencia sobre la 1.7.1; solo se publican si aparece un bug.*
 
 > [!NOTE]
-> No tiene contenido planeado. Si aparece un error en la 1.7, se arregla y se publica como 1.7.1, 1.7.2…, sin esperar a la 1.8. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.8.x).
+> No tiene contenido planeado. Si aparece un error en la 1.7.1, se arregla y se publica como 1.7.2, 1.7.3…, sin esperar a la 1.8. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.8.x).
 
 ---
 
