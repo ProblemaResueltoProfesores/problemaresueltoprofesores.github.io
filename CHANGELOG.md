@@ -18,9 +18,9 @@ Las versiones van de la más antigua a la más nueva.
 | [1.5.3](#versión-153--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.6](#versión-16--update--rework-major-superseded) | Update & Rework, Major | Superseded |
 | [1.6.1](#versión-161--update-minor-old) | Update, Minor | Old |
-| [1.6.2](#versión-162--hotfix-minor-active) | Hotfix, Minor | Active |
-| [1.6.x](#versión-16x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.7](#versión-17--update-major-in-progress) | Update, Major | In progress |
+| [1.6.2](#versión-162--hotfix-minor-old) | Hotfix, Minor | Old |
+| [1.7](#versión-17--update-major-active) | Update, Major | Active |
+| [1.7.x](#versión-17x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.8](#versión-18--update-minor-backlog) | Update, Minor | Backlog |
 | [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
 | [1.10](#versión-110--update-minor-backlog) | Update, Minor | Backlog |
@@ -32,7 +32,7 @@ Las versiones van de la más antigua a la más nueva.
 
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
-| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.6.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
+| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.7.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
 | **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
@@ -575,7 +575,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.6.2 — Hotfix, Minor (Active)
+## Versión 1.6.2 — Hotfix, Minor (Old)
 
 *Apunte: correcciones del análisis general de la app; publicada el 23 de diciembre de 2026.*
 
@@ -631,47 +631,67 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.6.x — Hotfix, Minor (Standby)
+## Versión 1.7 — Update, Major (Active)
 
-*Apunte: parches de emergencia sobre la 1.6.2; solo se publican si aparece un bug.*
+*Apunte: reportes que no se pierden, disponibilidad de los profesores, control de sesiones y una app más rápida; publicada el 23 de diciembre de 2026.*
 
-> [!NOTE]
-> No tiene contenido planeado. Si aparece un error en la 1.6.2, se arregla y se publica como 1.6.3, 1.6.4…, sin esperar a la 1.7. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.7.x).
+### Reportes
+- **Borrador automático:** el reporte se guarda en el navegador mientras se escribe, también la asistencia de una clase grupal. Si se cierra la app o se corta el internet, al abrir la clase aparece lo que ya estaba escrito, con la opción de descartarlo.
+- **Recordatorio para el profesor:** desde 1 hora después de terminar la clase, la app muestra un aviso con el botón «Reportar».
+- **Recordatorio para Administración:** si al día siguiente sigue pendiente, el Panel de inicio y la campana indican cuántas clases faltan y de qué profesor.
+- **Confirmación del tiempo adicional:** la casilla no cambió. El borrador nunca la marca: siempre lo hace la persona.
+
+### Disponibilidad de los profesores
+- **Mi disponibilidad:** pestaña nueva para los profesores.
+  - **Horario semanal:** los días y las horas en que pueden dictar clases.
+  - **Ocupado por un periodo:** días y horas fijos entre dos fechas. Por ejemplo, lunes y miércoles de 4 a 6 p. m. durante 6 meses. Al terminar, se libera solo.
+  - **Días que no atiendo:** días completos, como feriados o exámenes.
+- **Al programar:** si la clase cae fuera de su disponibilidad, la app avisa y deja continuar. Funciona en clases individuales, grupales, series y reprogramaciones. Las series marcan qué fechas quedan fuera antes de crearlas.
+- **Quién la ve:** el propio profesor y Administración, que la encuentra en la ficha del «Directorio de profesores».
+- Quien todavía no registra su horario no genera avisos.
+
+### Sesiones
+- **Cierre por inactividad:** 30 minutos para Administración y 2 horas para profesores. La app avisa 2 minutos antes.
+- **Sesiones abiertas:** al tocar el nombre, arriba, se ve en qué dispositivos está abierta la cuenta y se pueden cerrar una por una o todas las demás.
+
+### Velocidad
+
+| Qué se midió | Antes | Ahora |
+| --- | --- | --- |
+| Peso de la página al abrir la app (comprimida) | 211 KB | 115 KB |
+| Llamadas al servidor para entrar y ver los datos | 2 | 1 |
+| Marcar como realizada una clase de 4 alumnos | 29 lecturas y 8 escrituras | 12 lecturas y 1 escritura |
+| Programar una clase de 4 alumnos | 20 lecturas y 4 escrituras | 13 lecturas y 1 escritura |
+| Eliminar una serie de 20 clases | 20 borrados | 1 borrado |
+| Pedir todos los datos en segundo plano | Cada minuto | Cuando alguien guarda algo, y cada 5 minutos |
+
+- **Guardado completo:** los cambios de una acción se guardan juntos. Si algo falla antes de guardar, no queda nada a medias.
+- **Respuesta inmediata:** los cambios en «Mi disponibilidad» se ven al instante y, si no se pudieron guardar, vuelven a como estaban. Pagos, clases, permisos y eliminaciones siguen esperando al servidor.
+- **Privacidad:** los datos bancarios y de dinero no se guardan en la memoria temporal compartida.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- Cada tabla se lee una vez por llamada; las escrituras se agrupan por bloques y se envían al final (`tabla_`, `volcar_`). Al tomar el bloqueo se vuelve a leer lo último guardado.
+- La consulta del chat devuelve la versión de los datos (`datos_ver`); el navegador los pide solo si cambió.
+- El aviso de mensajes nuevos se envía después de guardarlos, no antes.
+- Los dibujos de la mascota viven en este repositorio (`/mascota`) y se descargan al mostrarse.
+- El logotipo se recuerda hasta 6 horas y se renueva al cambiarlo desde la app.
+- Hoja nueva: `Disponibilidad`, que se crea sola. Las sesiones se guardan en las propiedades del script, sin la clave de acceso.
+- Corrección: el plan de esta versión decía que el chat leía 4 tablas aunque no hubiera mensajes. No era así; lo que se repetía sin necesidad era la carga completa de los datos cada minuto.
+- `APP_VERSION` pasa a `1.7`. Publicada como versión 19 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 53 nuevas y 465 de las anteriores, todas aprobadas. La escritura agrupada se probó además en una hoja temporal de Google, que ya se envió a la papelera.
+
+</details>
 
 ---
 
-## Versión 1.7 — Update, Major (In progress)
+## Versión 1.7.x — Hotfix, Minor (Standby)
 
-*Apunte: que no se pierdan reportes ni datos, disponibilidad de los profesores y una app más rápida; siguiente versión después de la 1.6.*
+*Apunte: parches de emergencia sobre la 1.7; solo se publican si aparece un bug.*
 
 > [!NOTE]
-> Es la siguiente versión; todavía sin código. Llega como funciones con valores por defecto, sin pantalla de opciones (esa llega más adelante).
-
-### Reportes
-- **Borrador automático:** el reporte se guarda en el navegador mientras se escribe. Si se cierra la app o se corta el internet, no se pierde.
-- **Recordatorio de reporte pendiente:** avisa al profesor 1 hora después de terminar la clase. Si al día siguiente sigue pendiente, avisa a Administración.
-- **Por qué:** sin reporte no hay planilla ni cobro.
-- **Sin cambios en la confirmación:** la casilla de confirmación del tiempo adicional queda igual.
-
-### Sesiones
-- **Cerrar sesión por inactividad:** la sesión se cierra sola si la app no se usa durante 30 minutos (Administración) o 2 horas (profesores).
-- **Sesiones abiertas:** ver en qué dispositivos está abierta la cuenta y cerrar las demás.
-- **Por qué:** la app guarda datos bancarios.
-
-### Disponibilidad de los profesores
-- **Horario semanal:** cada profesor registra en la app los días y las horas en que puede dictar clases.
-- **Ocupado por un periodo:** puede marcarse como ocupado de una fecha a otra, en días y horas fijos. Por ejemplo, lunes y miércoles de 4 a 6 p. m. durante 6 meses, por una clase de horario fijo. Al terminar el periodo, esas horas vuelven a quedar libres solas.
-- **Días sueltos:** también puede marcar días completos en que no puede, como feriados o exámenes.
-- **Al programar:** si la clase cae fuera de su disponibilidad o en un periodo ocupado, la app avisa, pero deja continuar.
-- **Quién la ve:** solo el propio profesor y Administración.
-
-### Velocidad
-- **Guardar más rápido:** cada acción lee la hoja de cálculo muchas más veces de las necesarias. Marcar como realizada una clase de 4 alumnos la lee 19 veces; cada tabla se leerá una sola vez por acción y los cambios se guardarán juntos.
-- **Chat más liviano:** la consulta automática lee 4 tablas aunque no haya mensajes nuevos. Se revisará primero si hay novedades.
-- **Carga inicial:** las imágenes de la mascota viajan dentro de la página. Se cargarán solo cuando se vayan a mostrar.
-- **Respuesta inmediata:** las acciones simples y sin riesgo se verán al instante. Pagos, clases, permisos y eliminaciones siempre esperan la confirmación del servidor.
-- **Privacidad:** los datos personales, bancarios y de dinero no se guardan en la memoria temporal compartida.
-- **Cómo se comprobará:** se medirán los tiempos antes y después de cada mejora, una por una.
+> No tiene contenido planeado. Si aparece un error en la 1.7, se arregla y se publica como 1.7.1, 1.7.2…, sin esperar a la 1.8. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.8.x).
 
 ---
 
