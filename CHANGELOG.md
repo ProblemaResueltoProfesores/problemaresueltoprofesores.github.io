@@ -25,7 +25,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.8](#versión-18--update--rework-major-old) | Update & Rework, Major | Old |
 | [1.8.1](#versión-181--hotfix-minor-critical-old) | Hotfix, Minor, Critical | Old |
 | [1.9](#versión-19--update--hardening-major-old) | Update & Hardening, Major | Old |
-| [1.9.1](#versión-191--update--hardening-minor-active) | Update & Hardening, Minor | Active |
+| [1.9.1](#versión-191--update--hardening-minor-old) | Update & Hardening, Minor | Old |
+| [1.9.2](#versión-192--hotfix-minor-active) | Hotfix, Minor | Active |
 | [1.9.x](#versión-19x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.10](#versión-110--update--rework-major-in-progress) | Update & Rework, Major | In progress |
 | [1.10.1](#versión-1101--update-minor-planning) | Update, Minor | Planning |
@@ -877,7 +878,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.9.1 — Update & Hardening, Minor (Active)
+## Versión 1.9.1 — Update & Hardening, Minor (Old)
 
 *Apunte: segunda parte de la 1.9, con los puntos medios y leves de la auditoría; publicada el 24 de diciembre de 2026.*
 
@@ -903,7 +904,7 @@ Las versiones van de la más antigua a la más nueva.
 - **Correo confirmado:** al poner o cambiar el correo, llega un código de 6 dígitos. Los correos que ya estaban siguen sirviendo.
 - **Autorización del apoderado:** se puede anotar cómo y cuándo autorizó el uso de los datos.
 - **Historial de pagos del perfil:** guarda solo los últimos 4 dígitos de cada cuenta o celular.
-- **Borrado a los 90 días:** los datos de contacto, de pago, la dirección y las fotos de lo eliminado se borran, salvo que haya un pago pendiente con esa persona. Las clases y los montos se conservan.
+- **Borrado a los 90 días:** se borran la dirección de un alumno eliminado, los datos de contacto y de pago de un profesor eliminado (nunca si se le debe) y las fotos de pagos eliminados. Las clases y los montos se conservan. Los datos del apoderado se agregaron en la 1.9.2.
 
 ### Velocidad con muchos datos
 - **Guardar pesa menos:** con 3000 clases, cada guardado descarga unos 490 KB en vez de 3.9 MB.
@@ -929,9 +930,30 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
+## Versión 1.9.2 — Hotfix, Minor (Active)
+
+*Apunte: completa el borrado de datos de la 1.9.1; publicada el 24 de diciembre de 2026.*
+
+- **Datos del apoderado:** su nombre y teléfono también se borran 90 días después de eliminar al alumno. Se quitan de la ficha, de la papelera y del registro de cambios.
+- **Con un pago pendiente no se borran:** se conservan hasta que quede al día.
+- **Alumnos eliminados antes de la 1.9:** sus 90 días empiezan a contar ahora, también para la dirección.
+- **Lo que se conserva:** el nombre del alumno, sus clases y sus montos.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- Cambian `nuevo_seguridad.gs` y el número de versión en `Codigo.gs`. No hay columnas nuevas.
+- Las copias de seguridad anteriores conservan esos datos hasta que se eliminan.
+- `APP_VERSION` pasa a `1.9.2`. Publicada como versión 26 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 11 nuevas y 772 de las anteriores, todas aprobadas.
+
+</details>
+
+---
+
 ## Versión 1.9.x — Hotfix, Minor (Standby)
 
-*Apunte: parches de emergencia sobre la 1.9.1; solo se publican si aparece un bug.*
+*Apunte: parches de emergencia sobre la 1.9.2; solo se publican si aparece un bug.*
 
 > [!NOTE]
 > No tiene contenido planeado. Si aparece un error urgente, se arregla y se publica con el siguiente número libre, sin esperar a la versión que esté en curso. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.10.x).
