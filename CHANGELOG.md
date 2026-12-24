@@ -21,9 +21,9 @@ Las versiones van de la más antigua a la más nueva.
 | [1.6.2](#versión-162--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.7](#versión-17--update-major-old) | Update, Major | Old |
 | [1.7.1](#versión-171--hotfix-minor-old) | Hotfix, Minor | Old |
-| [1.7.2](#versión-172--update-minor-active) | Update, Minor | Active |
-| [1.7.x](#versión-17x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.8](#versión-18--update--rework-major-in-progress) | Update & Rework, Major | In progress |
+| [1.7.2](#versión-172--update-minor-old) | Update, Minor | Old |
+| [1.8](#versión-18--update--rework-major-active) | Update & Rework, Major | Active |
+| [1.8.x](#versión-18x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
 | [1.10](#versión-110--update-minor-backlog) | Update, Minor | Backlog |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
@@ -34,7 +34,7 @@ Las versiones van de la más antigua a la más nueva.
 
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
-| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.7.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
+| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.8.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
 | **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
@@ -708,7 +708,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.7.2 — Update, Minor (Active)
+## Versión 1.7.2 — Update, Minor (Old)
 
 *Apunte: más privacidad para los datos de los apoderados; publicada el 23 de diciembre de 2026.*
 
@@ -716,7 +716,7 @@ Las versiones van de la más antigua a la más nueva.
 - **Sin cambios para los demás:** los admins siguen viendo esos datos como antes, y los profes siguen sin verlos.
 
 > [!NOTE]
-> Los recordatorios por correo de reportes pendientes están preparados, pero **no están activados**: por ahora la app no envía esos correos.
+> En esta versión los recordatorios por correo de reportes pendientes quedaron preparados pero apagados. Se activaron en la 1.8.
 
 <details>
 <summary>Notas técnicas</summary>
@@ -731,18 +731,9 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.7.x — Hotfix, Minor (Standby)
+## Versión 1.8 — Update & Rework, Major (Active)
 
-*Apunte: parches de emergencia sobre la 1.7.2; solo se publican si aparece un bug.*
-
-> [!NOTE]
-> No tiene contenido planeado. Si aparece un error en la 1.7.2, se arregla y se publica como 1.7.3, 1.7.4…, sin esperar a la 1.8. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.8.x).
-
----
-
-## Versión 1.8 — Update & Rework, Major (In progress)
-
-*Apunte: calendario interactivo de disponibilidad, configuración personal y recordatorios por correo.*
+*Apunte: calendario interactivo de disponibilidad, configuración personal y recordatorios por correo; publicada el 23 de diciembre de 2026.*
 
 ### Mi disponibilidad (rework)
 - **Un solo calendario:** reemplaza los tres formularios de la 1.7. Todo se hace en la misma pestaña, y lo que cada profesor ya había registrado se conserva.
@@ -795,15 +786,25 @@ Las versiones van de la más antigua a la más nueva.
 <details>
 <summary>Notas técnicas</summary>
 
-- Archivos nuevos: `nuevo_v18.gs` y `nuevo_v18.html`. La hoja `Disponibilidad` no cambia de columnas y las filas de la 1.7 se siguen leyendo.
+- Archivos nuevos: `nuevo_disponibilidad.gs` y `nuevo_v18.html`. La hoja `Disponibilidad` no cambia de columnas y las filas de la 1.7 se siguen leyendo.
 - El horario se guarda completo con una versión (`ver`): si no coincide con la del servidor, no se pisa nada.
 - Cambiar la disponibilidad ya no obliga a los demás usuarios a volver a pedir sus datos.
 - Las preferencias se guardan en las propiedades del script (`PR_PREF_…`), solo lo que cambia del valor inicial.
 - Los correos los envía `recordatoriosReporte()` con un activador de Apps Script cada 30 minutos.
+- `APP_VERSION` pasa a `1.8`. Publicada como versión 22 de Apps Script, en la misma implementación (el enlace no cambia).
 - La página pesa 137 KB comprimida (113 KB en la 1.7.2) por el calendario y la configuración.
 - Pruebas: 95 nuevas y 529 de las anteriores, todas aprobadas. Incluyen miles de cambios al azar comparados con un modelo de referencia, fallas de red y dos dispositivos a la vez.
 
 </details>
+
+---
+
+## Versión 1.8.x — Hotfix, Minor (Standby)
+
+*Apunte: parches de emergencia sobre la 1.8; solo se publican si aparece un bug.*
+
+> [!NOTE]
+> No tiene contenido planeado. Si aparece un error en la 1.8, se arregla y se publica como 1.8.1, 1.8.2…, sin esperar a la 1.9. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.9.x).
 
 ---
 
