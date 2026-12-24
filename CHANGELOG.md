@@ -23,7 +23,7 @@ Las versiones van de la más antigua a la más nueva.
 | [1.7.1](#versión-171--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.7.2](#versión-172--update-minor-active) | Update, Minor | Active |
 | [1.7.x](#versión-17x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.8](#versión-18--update-minor-backlog) | Update, Minor | Backlog |
+| [1.8](#versión-18--update--rework-major-in-progress) | Update & Rework, Major | In progress |
 | [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
 | [1.10](#versión-110--update-minor-backlog) | Update, Minor | Backlog |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
@@ -740,37 +740,68 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.8 — Update, Minor (Backlog)
+## Versión 1.8 — Update & Rework, Major (In progress)
 
-*Apunte: configuración esencial; sin fecha.*
+*Apunte: calendario interactivo de disponibilidad, configuración personal y recordatorios por correo.*
 
-### Configuración esencial
-- **Botón ⚙:** en la barra superior. Abre un menú con **Configuración**, **Novedades** (el changelog), **Ayuda y reportar un problema** y **Cerrar sesión**.
-- **Una sola pantalla simple:** pocas opciones, cada una con una línea que explica qué hace, su valor por defecto y un botón **↺** para restablecerla.
-- **Todo es personal:** cada cambio afecta solo a quien lo hace y nunca da acceso a nada que su rol no permita ver. El Developer no ve opciones relacionadas con dinero.
-- **Se guarda en la cuenta:** sigue igual en cualquier celular o computadora, con una copia en el navegador para que abra al instante y sin parpadeo.
+### Mi disponibilidad (rework)
+- **Un solo calendario:** reemplaza los tres formularios de la 1.7. Todo se hace en la misma pestaña, y lo que cada profesor ya había registrado se conserva.
+- **Dos modos con un interruptor:**
+  - **No disponible:** se marcan las horas en que no se puede; todo lo demás queda disponible.
+  - **Disponible:** se marcan las horas en que sí se puede; todo lo demás queda no disponible.
+  - Cambiar de modo no cambia el horario real, solo qué horas se marcan.
+- **Marcar:** arrastrar sobre las horas, en uno o varios días a la vez. En el celular, tocar una hora, o mantener presionado y arrastrar.
+- **Cambiar:** arrastrar un bloque a otro día u hora, estirarlo desde el borde o tocarlo para editar:
+  - horas exactas o todo el día;
+  - cada semana (con inicio y fin opcionales) o solo por fecha, por ejemplo unas vacaciones;
+  - motivo opcional;
+  - todas las semanas o solo ese día.
+- **Deshacer:** con el botón o con Ctrl + Z.
+- **Guardado automático:** se ve al instante y se guarda en segundo plano. Sin internet no se pierde: queda en el dispositivo y se envía al volver. Si se cambió en otro dispositivo, la app pregunta con cuál quedarse.
+- **Clases programadas:** aparecen encima del calendario, con un aviso si alguna cae en horas no disponibles. No se cancelan.
+- **Administración** ve el mismo calendario, solo de lectura, en la ficha del «Directorio de profesores». El aviso al programar fuera de horario sigue igual.
+
+### Configuración
+- **Botón ⚙:** en la barra superior, con **Configuración**, **Novedades** (este changelog), **Ayuda y reportar un problema** y **Cerrar sesión**.
+- **Todo es personal:** cada cambio afecta solo a quien lo hace, se guarda en su cuenta y lo sigue en cualquier dispositivo. El botón **↺** devuelve cada opción a su valor inicial.
 
 | Opción | Qué hace | Opciones | Por defecto |
 | --- | --- | --- | --- |
 | Tema | Cambia los colores de toda la app. «Automático» copia lo que eligió el usuario en su celular o computadora. | Automático, Claro, Oscuro, Programado | Automático |
-| Horario del tema | Con «Programado», elige cuándo se usa el modo oscuro. | Desde y hasta | 7:00 p. m. a 6:00 a. m. |
+| Horario del modo oscuro | Con «Programado», elige cuándo se usa el modo oscuro. | Desde y hasta | 7:00 p. m. a 6:00 a. m. |
 | Tamaño de letra | Agranda o achica todo el texto de la app. | Pequeña (90 %), Normal (100 %), Grande (115 %), Muy grande (130 %) | Normal |
 | Sonidos | Activa o apaga todos los sonidos de la app. | Sí, No | Sí |
 | Volumen | Volumen de los sonidos. | 0 % a 100 % | 60 % |
-| No molestar | Silencia sonidos y avisos en un horario. | Desde y hasta | Apagado |
-| Avisos por tipo | Elige qué avisos aparecen: clases nuevas, reprogramaciones, reportes pendientes, novedades de versión. | Sí o No por cada tipo | Todos Sí |
-| Vista del calendario | Cómo se muestra «Mis clases» al entrar. | Día, Semana, Lista | Semana |
-| Horario visible | Rango de horas que muestra el calendario. | Desde 6:00 hasta 23:00 | 7:00 a 22:00 |
-| Fines de semana | Muestra u oculta sábado y domingo en el calendario. | Sí, No | Sí |
-| Duración al reprogramar | Duración que aparece ya elegida al reprogramar una clase. | 1 h, 1.5 h, 2 h | 1 h |
-| Modalidad al reprogramar | Modalidad que aparece ya elegida al reprogramar. | Presencial, Virtual | Presencial |
+| No molestar | Silencia sonidos y avisos emergentes en un horario. La campana los sigue guardando. | Desde y hasta | Apagado |
+| Avisos por tipo | Elige qué avisos aparecen: clases nuevas, reprogramaciones, reportes pendientes, versiones nuevas. | Sí o No por cada tipo | Todos Sí |
+| Vista del calendario | Cómo se abre el calendario de clases. También se cambia desde el calendario. | Día, Semana, Lista | Semana |
+| Horario visible | Horas que muestran la vista Día y «Mi disponibilidad». Una clase fuera de ese horario se ve igual. | Desde 6:00 hasta 23:00 | 7:00 a 22:00 |
+| Fines de semana | Muestra u oculta sábado y domingo. Si hay clases esos días, se ven siempre. | Sí, No | Sí |
+| Duración al reprogramar | Duración que aparece ya elegida. Solo Administración. | La misma de la clase, 1 h, 1 h 30, 2 h | La misma de la clase |
+| Modalidad al reprogramar | Modalidad que aparece ya elegida. Solo Administración. | La misma de la clase, Presencial, Virtual | La misma de la clase |
 | Novedades al actualizar | Muestra un resumen del changelog la primera vez que se abre una versión nueva. | Sí, No | Sí |
 
-<details>
-<summary>Por definir</summary>
+> [!NOTE]
+> El plan decía 1 h y Presencial al reprogramar. Se cambió a «la misma de la clase» porque una clase de 2 h o virtual habría cambiado sin querer, y con ella el cobro y el pago.
 
-- Si los admins pueden fijar valores por defecto para los usuarios nuevos, sin cambiar lo que cada uno ya eligió.
-- Si los avisos pueden salir fuera de la app (correo o notificación del celular), según los límites de Google Apps Script.
+### Avisos
+- **Recordatorios por correo:** si una clase sigue sin reporte 1 hora después de terminar, el profesor recibe un correo; al día siguiente, Administración recibe un resumen. Se envían entre las 7:00 a. m. y las 10:00 p. m., cada clase se avisa una sola vez y no llevan montos ni datos del apoderado.
+- **Clases nuevas y cambios de fecha:** la app avisa cuando Administración programa una clase o cuando una clase cambia de fecha u hora.
+
+### Calendario de clases
+- **Tres vistas:** Día (por horas), Semana y Lista.
+- **Reprogramar:** Administración puede cambiar la duración y la modalidad en el mismo paso. La app muestra qué cambia antes de guardar.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- Archivos nuevos: `nuevo_v18.gs` y `nuevo_v18.html`. La hoja `Disponibilidad` no cambia de columnas y las filas de la 1.7 se siguen leyendo.
+- El horario se guarda completo con una versión (`ver`): si no coincide con la del servidor, no se pisa nada.
+- Cambiar la disponibilidad ya no obliga a los demás usuarios a volver a pedir sus datos.
+- Las preferencias se guardan en las propiedades del script (`PR_PREF_…`), solo lo que cambia del valor inicial.
+- Los correos los envía `recordatoriosReporte()` con un activador de Apps Script cada 30 minutos.
+- La página pesa 137 KB comprimida (113 KB en la 1.7.2) por el calendario y la configuración.
+- Pruebas: 95 nuevas y 529 de las anteriores, todas aprobadas. Incluyen miles de cambios al azar comparados con un modelo de referencia, fallas de red y dos dispositivos a la vez.
 
 </details>
 
