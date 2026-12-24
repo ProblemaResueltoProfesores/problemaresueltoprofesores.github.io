@@ -23,9 +23,10 @@ Las versiones van de la más antigua a la más nueva.
 | [1.7.1](#versión-171--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.7.2](#versión-172--update-minor-old) | Update, Minor | Old |
 | [1.8](#versión-18--update--rework-major-old) | Update & Rework, Major | Old |
-| [1.8.1](#versión-181--hotfix-minor-critical-active) | Hotfix, Minor, Critical | Active |
-| [1.8.x](#versión-18x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.9](#versión-19--update--hardening-major-in-progress) | Update & Hardening, Major | In progress |
+| [1.8.1](#versión-181--hotfix-minor-critical-old) | Hotfix, Minor, Critical | Old |
+| [1.9](#versión-19--update--hardening-major-active) | Update & Hardening, Major | Active |
+| [1.9.x](#versión-19x--hotfix-minor-standby) | Hotfix, Minor | Standby |
+| [1.9.1](#versión-191--update--hardening-minor-in-progress) | Update & Hardening, Minor | In progress |
 | [1.10](#versión-110--update--rework-major-planning) | Update & Rework, Major | Planning |
 | [1.10.1](#versión-1101--update-minor-planning) | Update, Minor | Planning |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
@@ -36,7 +37,7 @@ Las versiones van de la más antigua a la más nueva.
 
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
-| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales o la segunda parte de una versión grande. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.8.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
+| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales o la segunda parte de una versión grande. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.9.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
 | **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hardening (refuerzo de seguridad y estabilidad), Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
@@ -801,7 +802,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.8.1 — Hotfix, Minor, Critical (Active)
+## Versión 1.8.1 — Hotfix, Minor, Critical (Old)
 
 *Apunte: primeras correcciones de la auditoría de seguridad; publicada el 24 de diciembre de 2026.*
 
@@ -832,40 +833,66 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.8.x — Hotfix, Minor (Standby)
+## Versión 1.9 — Update & Hardening, Major (Active)
 
-*Apunte: parches de emergencia sobre la 1.8; solo se publican si aparece un bug.*
+*Apunte: auditoría de seguridad de toda la app, con sus correcciones graves y altas; publicada el 24 de diciembre de 2026.*
 
-> [!NOTE]
-> No tiene contenido planeado. Si aparece un error en la 1.8.1, se arregla y se publica como 1.8.2, 1.8.3…, sin esperar a la 1.9. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.9.x).
+### Contraseñas e ingreso
+- **Cambiar tu contraseña:** cada persona puede hacerlo desde ⚙. Al cambiarla, se cierran sus sesiones en otros dispositivos.
+- **Contraseñas temporales:** la que pone Administración a otra persona solo sirve para entrar la primera vez; la app pide elegir una propia.
+- **Más difíciles de adivinar:** las nuevas llevan mínimo 10 caracteres y no pueden ser comunes, una serie ni el propio nombre. Las que ya existen siguen sirviendo.
+- **Intentos fallidos:** los de un extraño ya no bloquean a la persona en un equipo donde ya entró. Si alguien prueba muchas cuentas, el ingreso desde equipos nuevos se pausa unos minutos.
+- **Espacios de más:** ya no impiden entrar.
+
+### Sesiones
+- **Cerrar es cerrar:** cada sesión cerrada queda anulada, sin importar cuántas haya, y «Cerrar todas las demás» deja abierta solo la actual.
+- **Modo prueba:** entrar o salir ya no alarga la sesión.
+
+### Registro y papelera
+- **Auditoría:** queda anotado quién creó, cambió o eliminó clases, pagos, paquetes, alumnos, grupos y cuentas, con el valor anterior y el nuevo. Nunca guarda contraseñas, direcciones ni cuentas bancarias.
+- **Papelera:** lo que se elimina se puede restaurar desde ⚙ (solo Administración), con su fecha, quién lo hizo y el motivo.
+- **Motivo:** se pide al eliminar pagos y paquetes; en las clases es opcional.
+- **Pagos confirmados:** si quien lo recibió ya lo confirmó, el pago no se edita. Se elimina con un motivo y se registra otro.
+- **Avisos por correo:** a la cuenta dueña de la app, cuando alguien recibe permisos de Administración o Developer.
+
+### Respaldos
+- **Copia diaria:** cada madrugada se guarda y se comprueba una copia de todos los datos. Quedan 7 diarias, 4 semanales y 6 mensuales.
+- **Antes de cada versión nueva** se hace otra copia.
+- **Restaurar:** se puede volver a cualquier copia; antes se guarda lo que había en ese momento.
+
+### Datos correctos
+- **Dos personas editando lo mismo:** si alguien cambió el registro mientras lo editabas, la app avisa antes de guardar encima.
+- **Tarifa guardada en cada clase:** si las tarifas cambian, las clases ya programadas conservan la suya y las cuentas pasadas no se mueven.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- Archivo nuevo `nuevo_seguridad.gs`. Hojas nuevas `Auditoria` y `Papelera`; columna nueva `clave_temporal` en `Usuarios`.
+- Contraseñas con PBKDF2-HMAC-SHA256 (formato v3), con las rondas ajustadas a la velocidad del servidor. Las anteriores se actualizan solas al iniciar sesión.
+- El respaldo usa el mismo activador de los recordatorios, sin permisos nuevos, y copia solo los datos, sin el código.
+- `APP_VERSION` pasa a `1.9`. Publicada como versión 24 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 66 nuevas y 663 de las anteriores, todas aprobadas.
+
+</details>
 
 ---
 
-## Versión 1.9 — Update & Hardening, Major (In progress)
+## Versión 1.9.x — Hotfix, Minor (Standby)
 
-*Apunte: auditoría completa de seguridad y mejoras, sin hacer la app más lenta.*
+*Apunte: parches de emergencia sobre la 1.9; solo se publican si aparece un bug.*
 
-### Auditoría
-Se revisa toda la app, parte por parte:
-- **Acceso:** inicio de sesión, contraseñas, sesiones abiertas y cierre de sesión.
-- **Permisos:** cada función del servidor contra cada rol (Administración, Profesor, Developer y acceso de soporte), para confirmar que nadie ve ni cambia lo que no le toca.
-- **Datos personales y de dinero:** que cada pantalla reciba solo lo que esa persona puede ver.
-- **Lo que se escribe:** formularios, reportes, chat y buscadores, con textos hechos para romper la app o la hoja.
-- **Archivos:** comprobantes, fotos y constancias en PDF.
-- **Página y portal:** cómo se muestra la app dentro del portal y qué recursos externos carga.
-- **Abuso:** peticiones repetidas o automáticas y envío de correos.
-- **Registro y recuperación:** qué queda anotado de cada acción importante y cómo se recuperan los datos si algo sale mal.
+> [!NOTE]
+> No tiene contenido planeado. Si aparece un error urgente, se arregla y se publica con el siguiente número libre, sin esperar a la versión que esté en curso. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.10.x).
 
-### Pruebas y correcciones
-- **Prueba y error:** cada ataque se intenta de verdad, solo contra esta app y con datos inventados. Los datos reales no se tocan.
-- **Indicaciones propias:** además de lo anterior, se prueban los casos que indique el equipo.
-- **Orden:** primero lo grave, después lo medio y al final lo leve.
-- **Cada corrección lleva su prueba:** así el mismo problema no vuelve en otra versión.
-- **Pantallas de seguridad:** si hace falta agregar o cambiar alguna, mantiene el estilo de la app y mensajes claros.
+---
 
-### Condiciones
-- **Igual de rápida:** se mide antes y después; ninguna acción debe quedar más lenta de forma notoria.
-- **Sin quitar funciones:** todo lo que hoy se puede hacer se sigue pudiendo hacer.
+## Versión 1.9.1 — Update & Hardening, Minor (In progress)
+
+*Apunte: segunda parte de la 1.9, con los puntos medios y leves de la auditoría; todavía por aprobar.*
+
+- **Comodidad en el celular:** ajustes del chat en pantallas pequeñas.
+- **Accesibilidad:** mejor contraste y etiquetas en los formularios.
+- **Refuerzos menores** de seguridad y de manejo de datos personales.
 
 > [!NOTE]
 > Este changelog es público. Los problemas que se encuentren se describen aquí solo después de corregirlos.
