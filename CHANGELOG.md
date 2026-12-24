@@ -845,10 +845,23 @@ Se revisa toda la app, parte por parte:
 *Apunte: interfaces distintas y personalizables, y mejora general de la página; primera de dos partes, la segunda es la 1.10.1.*
 
 ### Interfaces
-- **Varias interfaces para elegir:** no solo cambian los colores, también cómo se ordena y se usa la pantalla. Propuesta inicial:
-  - **Completa:** todo a la vista, pensada para computadora.
-  - **Compacta:** más información en menos espacio.
-  - **Simple:** pocas opciones y botones grandes, pensada para el celular.
+- **10 interfaces para elegir:** no solo cambian los colores, también el menú, el orden de la pantalla y lo que se ve primero. Todas incluyen las mismas funciones.
+
+| Interfaz | Cómo es | Pensada para |
+| --- | --- | --- |
+| Clásica | La de hoy, más ordenada: pestañas arriba y la semana en columnas. | Quien ya usa la app |
+| Panel | Menú a la izquierda, con la lista y el detalle a la vez. | Administración en computadora |
+| Agenda | El calendario por horas ocupa la pantalla y marca la hora actual. | Quien piensa en horarios |
+| Bolsillo | La próxima clase en grande, botones grandes y menú abajo. | Quien usa solo el celular |
+| Paso a paso | Una pregunta a la vez, con letra grande y sin menú. | Quien se pierde con muchas opciones |
+| Tablero | Columnas por estado: programada, por reportar, reportada y pagada. | Quien trabaja por pendientes |
+| Cuaderno | Hojas cuadriculadas con las horas en el margen y separadores al costado. | Quien prefiere el papel |
+| Pizarra | El tiempo que falta para la próxima clase y una línea de tiempo del día. | Quien trabaja de noche |
+| Planilla | Todo en filas, con buscador, totales al pie y hojas abajo. | Quien prefiere las hojas de cálculo |
+| Mosaico | Bloques grandes de color que sirven de menú. | Tabletas y pantallas táctiles |
+
+- **Colores de cada interfaz:** cada persona cambia el principal, el secundario y el de detalles, o elige una paleta lista. La app ajusta el tono solo si el texto no se leería bien.
+- **Alto contraste en todas:** textos con contraste mínimo de 7 a 1, bordes gruesos y sin fondos de adorno. Funciona en modo claro y oscuro.
 - **Interfaz propia:** cada persona elige qué bloques ve, en qué orden y de qué tamaño, y la guarda con un nombre.
 - **Vista previa:** se ve cómo queda antes de aplicarla.
 - **Volver atrás:** un botón regresa a la interfaz original. Ninguna interfaz puede ocultar algo obligatorio, como un reporte pendiente.
@@ -857,14 +870,14 @@ Se revisa toda la app, parte por parte:
 ### Mejora general y velocidad
 - **Resumen «Mi día» como inicio del profesor:** clases de hoy, reportes pendientes y pagos, para resolverlos desde ahí. Se puede apagar en Configuración.
 - **Abrir al instante:** la app muestra lo último guardado en el dispositivo y se actualiza por detrás.
-- **Cargar solo lo que se usa:** las interfaces y opciones que alguien no usa no le pesan.
+- **Cargar solo lo que se usa:** se descarga únicamente la interfaz elegida, con su tipo de letra. Las demás no le pesan a nadie.
 - **Revisión de todas las pantallas:** orden, textos, espacios, celular, modo oscuro y accesibilidad.
 - **Condición:** la página no debe abrir más lento que en la 1.9, aunque tenga más opciones.
 
 <details>
 <summary>Por definir</summary>
 
-- Cuántas interfaces salen al inicio, cómo se llaman y cuál es la inicial para cada rol.
+- Cuáles de las 10 interfaces se quedan, con qué cambios y cuál es la inicial para cada rol.
 - Qué bloques se pueden mover u ocultar en cada pantalla.
 - Si Administración puede elegir la interfaz inicial de los profesores.
 
@@ -883,13 +896,12 @@ Se revisa toda la app, parte por parte:
 | Colores por alumno | Cada profe elige un color para cada alumno en su calendario. Solo lo ve él. | Paleta de colores por alumno | Sin color |
 | Horas de la semana | Muestra el total de horas de la semana junto al semáforo de carga. | Sí, No | Sí |
 | Frases frecuentes | Textos personales que se insertan con un toque en las observaciones del reporte. | Crear, editar, borrar | Ninguna |
-| Alto contraste | Aumenta el contraste de textos y bordes. | Sí, No | No |
 | Botones grandes | Lleva botones y casillas a 44 × 44 píxeles para tocarlos mejor en el celular. Aunque esté apagado, todo mide al menos 24 × 24 (WCAG 2.2). | Sí, No | No |
 | Actualización automática | Cada cuánto la app busca cambios nuevos. Menos seguido gasta menos datos y menos ejecuciones de Apps Script. | Cada 30 segundos, 1 minuto, 5 minutos, Solo manual | Cada 1 minuto |
 | Modo ligero | Apaga animaciones y mascota y carga las cosas a medida que se necesitan. Pensado para celulares lentos. | Sí, No | No |
 
 ### Personalización
-- **Apariencia:** color de acento, fondo, esquinas, densidad, tipo de modo oscuro (gris oscuro o negro puro), mascota, animaciones y confeti.
+- **Apariencia:** fondo, esquinas, densidad, tipo de modo oscuro (gris oscuro o negro puro), mascota, animaciones y confeti.
 - **Texto:** tipo de letra, espacio entre líneas y formatos de fecha y hora.
 - **Navegación:** pestaña al abrir, orden de pestañas, ocultar pestañas, posición de las pestañas en el celular y pestañas solo con ícono.
 - **Herramientas:** perfiles rápidos (Estándar, Lectura cómoda, Ahorro de datos, Concentración, Compacto), buscador de opciones, «Ver solo lo que cambié», exportar e importar la configuración y atajos de teclado.
