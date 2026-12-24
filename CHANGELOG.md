@@ -24,8 +24,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.7.2](#versión-172--update-minor-old) | Update, Minor | Old |
 | [1.8](#versión-18--update--rework-major-active) | Update & Rework, Major | Active |
 | [1.8.x](#versión-18x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.9](#versión-19--update-minor-backlog) | Update, Minor | Backlog |
-| [1.10](#versión-110--update-minor-backlog) | Update, Minor | Backlog |
+| [1.9](#versión-19--update--hardening-major-in-progress) | Update & Hardening, Major | In progress |
+| [1.10](#versión-110--update--rework-major-planning) | Update & Rework, Major | Planning |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
 
 ## Leyenda
@@ -808,9 +808,57 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.9 — Update, Minor (Backlog)
+## Versión 1.9 — Update & Hardening, Major (In progress)
 
-*Apunte: comodidad en el día a día; sin fecha.*
+*Apunte: auditoría completa de seguridad y mejoras, sin hacer la app más lenta.*
+
+### Auditoría
+Se revisa toda la app, parte por parte:
+- **Acceso:** inicio de sesión, contraseñas, sesiones abiertas y cierre de sesión.
+- **Permisos:** cada función del servidor contra cada rol (Administración, Profesor, Developer y acceso de soporte), para confirmar que nadie ve ni cambia lo que no le toca.
+- **Datos personales y de dinero:** que cada pantalla reciba solo lo que esa persona puede ver.
+- **Lo que se escribe:** formularios, reportes, chat y buscadores, con textos hechos para romper la app o la hoja.
+- **Archivos:** comprobantes, fotos y constancias en PDF.
+- **Página y portal:** cómo se muestra la app dentro del portal y qué recursos externos carga.
+- **Abuso:** peticiones repetidas o automáticas y envío de correos.
+- **Registro y recuperación:** qué queda anotado de cada acción importante y cómo se recuperan los datos si algo sale mal.
+
+### Pruebas y correcciones
+- **Prueba y error:** cada ataque se intenta de verdad, solo contra esta app y con datos inventados. Los datos reales no se tocan.
+- **Indicaciones propias:** además de lo anterior, se prueban los casos que indique el equipo.
+- **Orden:** primero lo grave, después lo medio y al final lo leve.
+- **Cada corrección lleva su prueba:** así el mismo problema no vuelve en otra versión.
+- **Pantallas de seguridad:** si hace falta agregar o cambiar alguna, mantiene el estilo de la app y mensajes claros.
+
+### Condiciones
+- **Igual de rápida:** se mide antes y después; ninguna acción debe quedar más lenta de forma notoria.
+- **Sin quitar funciones:** todo lo que hoy se puede hacer se sigue pudiendo hacer.
+
+> [!NOTE]
+> Este changelog es público. Los problemas que se encuentren se describen aquí solo después de corregirlos.
+
+---
+
+## Versión 1.10 — Update & Rework, Major (Planning)
+
+*Apunte: interfaces distintas y personalizables, y mejora general de la página; reúne lo que estaba en la 1.9 y la 1.10.*
+
+### Interfaces
+- **Varias interfaces para elegir:** no solo cambian los colores, también cómo se ordena y se usa la pantalla. Propuesta inicial:
+  - **Completa:** todo a la vista, pensada para computadora.
+  - **Compacta:** más información en menos espacio.
+  - **Simple:** pocas opciones y botones grandes, pensada para el celular.
+- **Interfaz propia:** cada persona elige qué bloques ve, en qué orden y de qué tamaño, y la guarda con un nombre.
+- **Vista previa:** se ve cómo queda antes de aplicarla.
+- **Volver atrás:** un botón regresa a la interfaz original. Ninguna interfaz puede ocultar algo obligatorio, como un reporte pendiente.
+- **En la cuenta:** se guarda igual que la configuración de la 1.8. Puede ser distinta en celular y en computadora.
+
+### Mejora general y velocidad
+- **Resumen «Mi día» como inicio del profesor:** clases de hoy, reportes pendientes y pagos, para resolverlos desde ahí.
+- **Abrir al instante:** la app muestra lo último guardado en el dispositivo y se actualiza por detrás.
+- **Cargar solo lo que se usa:** las interfaces y opciones que alguien no usa no le pesan.
+- **Revisión de todas las pantallas:** orden, textos, espacios, celular, modo oscuro y accesibilidad.
+- **Condición:** la página no debe abrir más lento que en la 1.9, aunque tenga más opciones.
 
 ### Comodidad
 
@@ -819,11 +867,18 @@ Las versiones van de la más antigua a la más nueva.
 | Colores por alumno | Cada profe elige un color para cada alumno en su calendario. Solo lo ve él. | Paleta de colores por alumno | Sin color |
 | Horas de la semana | Muestra el total de horas de la semana junto al semáforo de carga. | Sí, No | Sí |
 | Frases frecuentes | Textos personales que se insertan con un toque en las observaciones del reporte. | Crear, editar, borrar | Ninguna |
-| Resumen «Mi día» | Al abrir la app por la mañana muestra las clases de hoy y los reportes pendientes. | Sí, No | Sí |
+| Resumen «Mi día» | Se muestra al abrir la app. | Sí, No | Sí |
 | Alto contraste | Aumenta el contraste de textos y bordes. | Sí, No | No |
 | Botones grandes | Lleva botones y casillas a 44 × 44 píxeles para tocarlos mejor en el celular. Aunque esté apagado, todo mide al menos 24 × 24 (WCAG 2.2). | Sí, No | No |
 | Actualización automática | Cada cuánto la app busca cambios nuevos. Menos seguido gasta menos datos y menos ejecuciones de Apps Script. | Cada 30 segundos, 1 minuto, 5 minutos, Solo manual | Cada 1 minuto |
 | Modo ligero | Apaga animaciones y mascota y carga las cosas a medida que se necesitan. Pensado para celulares lentos. | Sí, No | No |
+
+### Personalización
+- **Apariencia:** color de acento, fondo, esquinas, densidad, tipo de modo oscuro (gris oscuro o negro puro), mascota, animaciones y confeti.
+- **Texto:** tipo de letra, espacio entre líneas y formatos de fecha y hora.
+- **Navegación:** pestaña al abrir, orden de pestañas, ocultar pestañas, posición de las pestañas en el celular y pestañas solo con ícono.
+- **Herramientas:** perfiles rápidos (Estándar, Lectura cómoda, Ahorro de datos, Concentración, Compacto), buscador de opciones, «Ver solo lo que cambié», exportar e importar la configuración y atajos de teclado.
+- **Otros:** agrupar avisos, modo discreto (montos ocultos hasta tocarlos), zona horaria, subrayar enlaces, ayudas y confirmaciones extra.
 
 ### Opciones de developer
 - **Solo para el rol Developer:** una sección de Configuración que los demás roles no ven.
@@ -834,18 +889,14 @@ Las versiones van de la más antigua a la más nueva.
   - atajo al modo prueba y al panel de soporte.
 - **Sin dinero:** como en el resto de la app, nada relacionado con montos.
 
----
+<details>
+<summary>Por definir</summary>
 
-## Versión 1.10 — Update, Minor (Backlog)
+- Cuántas interfaces salen al inicio, cómo se llaman y cuál es la inicial para cada rol.
+- Qué bloques se pueden mover u ocultar en cada pantalla.
+- Si Administración puede elegir la interfaz inicial de los profesores.
 
-*Apunte: personalización; solo si alguien la pide.*
-
-### Personalización
-- **Apariencia:** color de acento, fondo, esquinas, densidad, tipo de modo oscuro (gris oscuro o negro puro), mascota, animaciones y confeti.
-- **Texto:** tipo de letra, espacio entre líneas y formatos de fecha y hora.
-- **Navegación:** pestaña al abrir, orden de pestañas, ocultar pestañas, posición de las pestañas en el celular y pestañas solo con ícono.
-- **Herramientas:** perfiles rápidos (Estándar, Lectura cómoda, Ahorro de datos, Concentración, Compacto), buscador de opciones, «Ver solo lo que cambié», exportar e importar la configuración y atajos de teclado.
-- **Otros:** agrupar avisos, modo discreto (montos ocultos hasta tocarlos), zona horaria, subrayar enlaces, ayudas y confirmaciones extra.
+</details>
 
 ---
 
