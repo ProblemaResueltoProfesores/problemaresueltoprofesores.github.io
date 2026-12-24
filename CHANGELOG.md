@@ -26,6 +26,7 @@ Las versiones van de la más antigua a la más nueva.
 | [1.8.x](#versión-18x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.9](#versión-19--update--hardening-major-in-progress) | Update & Hardening, Major | In progress |
 | [1.10](#versión-110--update--rework-major-planning) | Update & Rework, Major | Planning |
+| [1.10.1](#versión-1101--update-minor-planning) | Update, Minor | Planning |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
 
 ## Leyenda
@@ -34,7 +35,7 @@ Las versiones van de la más antigua a la más nueva.
 
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
-| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.8.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
+| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales o la segunda parte de una versión grande. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.8.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
 | **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hardening (refuerzo de seguridad y estabilidad), Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
@@ -841,7 +842,7 @@ Se revisa toda la app, parte por parte:
 
 ## Versión 1.10 — Update & Rework, Major (Planning)
 
-*Apunte: interfaces distintas y personalizables, y mejora general de la página; reúne lo que estaba en la 1.9 y la 1.10.*
+*Apunte: interfaces distintas y personalizables, y mejora general de la página; primera de dos partes, la segunda es la 1.10.1.*
 
 ### Interfaces
 - **Varias interfaces para elegir:** no solo cambian los colores, también cómo se ordena y se usa la pantalla. Propuesta inicial:
@@ -854,11 +855,26 @@ Se revisa toda la app, parte por parte:
 - **En la cuenta:** se guarda igual que la configuración de la 1.8. Puede ser distinta en celular y en computadora.
 
 ### Mejora general y velocidad
-- **Resumen «Mi día» como inicio del profesor:** clases de hoy, reportes pendientes y pagos, para resolverlos desde ahí.
+- **Resumen «Mi día» como inicio del profesor:** clases de hoy, reportes pendientes y pagos, para resolverlos desde ahí. Se puede apagar en Configuración.
 - **Abrir al instante:** la app muestra lo último guardado en el dispositivo y se actualiza por detrás.
 - **Cargar solo lo que se usa:** las interfaces y opciones que alguien no usa no le pesan.
 - **Revisión de todas las pantallas:** orden, textos, espacios, celular, modo oscuro y accesibilidad.
 - **Condición:** la página no debe abrir más lento que en la 1.9, aunque tenga más opciones.
+
+<details>
+<summary>Por definir</summary>
+
+- Cuántas interfaces salen al inicio, cómo se llaman y cuál es la inicial para cada rol.
+- Qué bloques se pueden mover u ocultar en cada pantalla.
+- Si Administración puede elegir la interfaz inicial de los profesores.
+
+</details>
+
+---
+
+## Versión 1.10.1 — Update, Minor (Planning)
+
+*Apunte: segunda parte de la 1.10, con las opciones de comodidad y personalización; se hace justo después de publicar la primera.*
 
 ### Comodidad
 
@@ -867,7 +883,6 @@ Se revisa toda la app, parte por parte:
 | Colores por alumno | Cada profe elige un color para cada alumno en su calendario. Solo lo ve él. | Paleta de colores por alumno | Sin color |
 | Horas de la semana | Muestra el total de horas de la semana junto al semáforo de carga. | Sí, No | Sí |
 | Frases frecuentes | Textos personales que se insertan con un toque en las observaciones del reporte. | Crear, editar, borrar | Ninguna |
-| Resumen «Mi día» | Se muestra al abrir la app. | Sí, No | Sí |
 | Alto contraste | Aumenta el contraste de textos y bordes. | Sí, No | No |
 | Botones grandes | Lleva botones y casillas a 44 × 44 píxeles para tocarlos mejor en el celular. Aunque esté apagado, todo mide al menos 24 × 24 (WCAG 2.2). | Sí, No | No |
 | Actualización automática | Cada cuánto la app busca cambios nuevos. Menos seguido gasta menos datos y menos ejecuciones de Apps Script. | Cada 30 segundos, 1 minuto, 5 minutos, Solo manual | Cada 1 minuto |
@@ -888,15 +903,6 @@ Se revisa toda la app, parte por parte:
   - forzar una recarga sin caché;
   - atajo al modo prueba y al panel de soporte.
 - **Sin dinero:** como en el resto de la app, nada relacionado con montos.
-
-<details>
-<summary>Por definir</summary>
-
-- Cuántas interfaces salen al inicio, cómo se llaman y cuál es la inicial para cada rol.
-- Qué bloques se pueden mover u ocultar en cada pantalla.
-- Si Administración puede elegir la interfaz inicial de los profesores.
-
-</details>
 
 ---
 
