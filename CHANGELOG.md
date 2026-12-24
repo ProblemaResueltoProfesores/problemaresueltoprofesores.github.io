@@ -24,10 +24,10 @@ Las versiones van de la más antigua a la más nueva.
 | [1.7.2](#versión-172--update-minor-old) | Update, Minor | Old |
 | [1.8](#versión-18--update--rework-major-old) | Update & Rework, Major | Old |
 | [1.8.1](#versión-181--hotfix-minor-critical-old) | Hotfix, Minor, Critical | Old |
-| [1.9](#versión-19--update--hardening-major-active) | Update & Hardening, Major | Active |
+| [1.9](#versión-19--update--hardening-major-old) | Update & Hardening, Major | Old |
+| [1.9.1](#versión-191--update--hardening-minor-active) | Update & Hardening, Minor | Active |
 | [1.9.x](#versión-19x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.9.1](#versión-191--update--hardening-minor-in-progress) | Update & Hardening, Minor | In progress |
-| [1.10](#versión-110--update--rework-major-planning) | Update & Rework, Major | Planning |
+| [1.10](#versión-110--update--rework-major-in-progress) | Update & Rework, Major | In progress |
 | [1.10.1](#versión-1101--update-minor-planning) | Update, Minor | Planning |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
 
@@ -833,7 +833,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.9 — Update & Hardening, Major (Active)
+## Versión 1.9 — Update & Hardening, Major (Old)
 
 *Apunte: auditoría de seguridad de toda la app, con sus correcciones graves y altas; publicada el 24 de diciembre de 2026.*
 
@@ -877,29 +877,68 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
+## Versión 1.9.1 — Update & Hardening, Minor (Active)
+
+*Apunte: segunda parte de la 1.9, con los puntos medios y leves de la auditoría; publicada el 24 de diciembre de 2026.*
+
+### Celular y accesibilidad
+- **Chat en el celular:** la lista entra completa en pantallas chicas.
+- **Campos sin acercamiento:** al tocar un campo en el celular, la pantalla ya no se agranda sola.
+- **Mejor lectura:** más contraste en el menú, el calendario, los importes y el modo oscuro.
+- **Teclado y lector de pantalla:** todos los campos tienen etiqueta y el teclado no se sale de la ventana abierta.
+
+### Formularios que no pierden nada
+- **Límite a la vista:** cada campo tiene un máximo, con un contador al acercarse. Si pegas algo muy largo, la app avisa y no lo corta.
+- **Aviso antes de cerrar:** si hay cambios sin guardar, pregunta primero.
+- **Sesión vencida:** pide la contraseña ahí mismo y lo que estabas llenando sigue en pantalla.
+- **Sin internet:** el mensaje explica qué pasó y qué hacer.
+
+### Archivos y uso normal
+- **Solo fotos y PDF de verdad:** se revisa el contenido del archivo, no solo el nombre, también en el logotipo.
+- **Sin archivos sueltos:** al reemplazar un comprobante, la foto anterior va a la papelera de Drive.
+- **Topes de uso:** 20 mensajes por minuto, 5 grupos de chat cada 6 horas (30 para Administración) y 10 cambios de perfil cada 6 horas.
+
+### Datos personales
+- **Dirección del alumno:** el profesor la ve si tiene una clase próxima o tuvo una en los últimos 30 días. Administración la ve siempre.
+- **Correo confirmado:** al poner o cambiar el correo, llega un código de 6 dígitos. Los correos que ya estaban siguen sirviendo.
+- **Autorización del apoderado:** se puede anotar cómo y cuándo autorizó el uso de los datos.
+- **Historial de pagos del perfil:** guarda solo los últimos 4 dígitos de cada cuenta o celular.
+- **Borrado a los 90 días:** los datos de contacto, de pago, la dirección y las fotos de lo eliminado se borran, salvo que haya un pago pendiente con esa persona. Las clases y los montos se conservan.
+
+### Velocidad con muchos datos
+- **Guardar pesa menos:** con 3000 clases, cada guardado descarga unos 490 KB en vez de 3.9 MB.
+- **Listas de 50 en 50:** con «Ver 50 más». El buscador de alumnos sigue buscando en todos.
+
+### Detalles
+- **Céntimos exactos** en todos los redondeos.
+- **Hora de Lima** en el chat, aunque el equipo esté en otra zona.
+- **Un solo intento:** tocar varias veces «Ingresar» cuenta como uno.
+- **Borradores:** se guardan 2 días.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- Columnas nuevas: `eliminado_en` en `Usuarios`; `consentimiento` y `consentimiento_en` en `Alumnos`; `CorreoVerificado` en `Profes_Perfil`.
+- La tipografía Figtree va dentro de la app; ya no se pide nada a Google Fonts.
+- El portal lleva una política de contenido (CSP) que solo permite abrir la app de Google.
+- La limpieza de datos usa el activador de los recordatorios y solo corre si ya existe la copia de ese día.
+- `APP_VERSION` pasa a `1.9.1`. Publicada como versión 25 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 43 nuevas y 729 de las anteriores, todas aprobadas.
+
+</details>
+
+---
+
 ## Versión 1.9.x — Hotfix, Minor (Standby)
 
-*Apunte: parches de emergencia sobre la 1.9; solo se publican si aparece un bug.*
+*Apunte: parches de emergencia sobre la 1.9.1; solo se publican si aparece un bug.*
 
 > [!NOTE]
 > No tiene contenido planeado. Si aparece un error urgente, se arregla y se publica con el siguiente número libre, sin esperar a la versión que esté en curso. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.10.x).
 
 ---
 
-## Versión 1.9.1 — Update & Hardening, Minor (In progress)
-
-*Apunte: segunda parte de la 1.9, con los puntos medios y leves de la auditoría; todavía por aprobar.*
-
-- **Comodidad en el celular:** ajustes del chat en pantallas pequeñas.
-- **Accesibilidad:** mejor contraste y etiquetas en los formularios.
-- **Refuerzos menores** de seguridad y de manejo de datos personales.
-
-> [!NOTE]
-> Este changelog es público. Los problemas que se encuentren se describen aquí solo después de corregirlos.
-
----
-
-## Versión 1.10 — Update & Rework, Major (Planning)
+## Versión 1.10 — Update & Rework, Major (In progress)
 
 *Apunte: interfaces distintas y personalizables, y mejora general de la página; primera de dos partes, la segunda es la 1.10.1.*
 
