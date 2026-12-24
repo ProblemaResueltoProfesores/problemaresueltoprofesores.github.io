@@ -35,7 +35,7 @@ Las versiones van de la más antigua a la más nueva.
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
 | **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.8.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
-| **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hotfix |
+| **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hardening (refuerzo de seguridad y estabilidad), Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
 | **Apunte** | Nota complementaria (en español) | — |
