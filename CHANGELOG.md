@@ -22,7 +22,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.7](#versión-17--update-major-old) | Update, Major | Old |
 | [1.7.1](#versión-171--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.7.2](#versión-172--update-minor-old) | Update, Minor | Old |
-| [1.8](#versión-18--update--rework-major-active) | Update & Rework, Major | Active |
+| [1.8](#versión-18--update--rework-major-old) | Update & Rework, Major | Old |
+| [1.8.1](#versión-181--hotfix-minor-critical-active) | Hotfix, Minor, Critical | Active |
 | [1.8.x](#versión-18x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [1.9](#versión-19--update--hardening-major-in-progress) | Update & Hardening, Major | In progress |
 | [1.10](#versión-110--update--rework-major-planning) | Update & Rework, Major | Planning |
@@ -732,7 +733,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.8 — Update & Rework, Major (Active)
+## Versión 1.8 — Update & Rework, Major (Old)
 
 *Apunte: calendario interactivo de disponibilidad, configuración personal y recordatorios por correo; publicada el 23 de diciembre de 2026.*
 
@@ -800,12 +801,43 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
+## Versión 1.8.1 — Hotfix, Minor, Critical (Active)
+
+*Apunte: primeras correcciones de la auditoría de seguridad; publicada el 24 de diciembre de 2026.*
+
+### Datos personales
+- **Cerrar sesión borra todo de la pantalla:** en una computadora compartida, quien entra después ya no puede ver datos de la persona anterior.
+- **Sin sorpresas al salir:** si la app estaba cargando algo cuando se cierra la sesión, esa respuesta se descarta.
+- **Textos con símbolos al inicio:** lo que empieza con `=`, `+`, `-` o `@` se guarda siempre como texto y se ve igual que como se escribió.
+- **Registro de errores:** solo se puede escribir con la sesión iniciada. Si algo falla antes de entrar, queda en el dispositivo y se envía al ingresar.
+
+### Pagos
+- **Aviso antes de pagar dos veces:** la app pregunta si ya hay un pago igual o si se está pagando a un profesor más de lo que se le debe en esa semana. Si es correcto, se puede registrar igual.
+- **Cobros repetidos:** también pregunta si ya hay un cobro del mismo alumno, con el mismo importe y la misma fecha.
+- **Sin duplicados al recargar:** si se corta la conexión, se recarga la página y se repite el mismo registro, no se guarda dos veces.
+- **Importe máximo:** S/ 100 000 por registro, para detectar errores de tipeo.
+
+### Conexión
+- **Nada se queda cargando para siempre:** si el servidor no responde, la app avisa que no sabe si se guardó. Con «Comprobar» lo revisa sin duplicarlo, y el formulario no se pierde.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- El tiempo de espera es de 45 segundos; comprobantes, constancias, series y Modo prueba tienen más.
+- El aviso de pagos se decide en el servidor, dentro del bloqueo de guardado, así que funciona aunque dos personas paguen a la vez.
+- `APP_VERSION` pasa a `1.8.1`. Publicada como versión 23 de Apps Script, en la misma implementación (el enlace no cambia).
+- Pruebas: 39 nuevas y 624 de las anteriores, todas aprobadas.
+
+</details>
+
+---
+
 ## Versión 1.8.x — Hotfix, Minor (Standby)
 
 *Apunte: parches de emergencia sobre la 1.8; solo se publican si aparece un bug.*
 
 > [!NOTE]
-> No tiene contenido planeado. Si aparece un error en la 1.8, se arregla y se publica como 1.8.1, 1.8.2…, sin esperar a la 1.9. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.9.x).
+> No tiene contenido planeado. Si aparece un error en la 1.8.1, se arregla y se publica como 1.8.2, 1.8.3…, sin esperar a la 1.9. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.9.x).
 
 ---
 
