@@ -845,7 +845,7 @@ Se revisa toda la app, parte por parte:
 *Apunte: interfaces distintas y personalizables, y mejora general de la página; primera de dos partes, la segunda es la 1.10.1.*
 
 ### Interfaces
-- **10 interfaces para elegir:** no solo cambian los colores, también el menú, el orden de la pantalla y lo que se ve primero. Todas incluyen las mismas funciones.
+- **13 interfaces para elegir:** no solo cambian los colores, también el menú, el orden de la pantalla y lo que se ve primero.
 
 | Interfaz | Cómo es | Pensada para |
 | --- | --- | --- |
@@ -859,8 +859,21 @@ Se revisa toda la app, parte por parte:
 | Pizarra | El tiempo que falta para la próxima clase y una línea de tiempo del día. | Quien trabaja de noche |
 | Planilla | Todo en filas, con buscador, totales al pie y hojas abajo. | Quien prefiere las hojas de cálculo |
 | Mosaico | Bloques grandes de color que sirven de menú. | Tabletas y pantallas táctiles |
+| Oficina | La semana como un documento, con barra de herramientas y resumen abajo. | Quien trabaja con documentos |
+| Consola | Como una biblioteca de juegos: la próxima clase destacada, una tapa por curso y los reportes como misiones. | Quien juega |
+| Minimalista | Una columna, líneas finas y mucho aire; los datos extra aparecen al tocar. | Quien quiere ver solo lo necesario |
 
-- **Colores de cada interfaz:** cada persona cambia el principal, el secundario y el de detalles, o elige una paleta lista. La app ajusta el tono solo si el texto no se leería bien.
+- **Variantes de cada interfaz:** todas tienen cinco.
+  - **Original:** tal como se diseñó.
+  - **Simple:** menos datos por clase y sin lo ya reportado.
+  - **Compacta:** todo más junto, para ver más a la vez.
+  - **Amplia:** letra y botones más grandes.
+  - **Solo hoy:** las clases de hoy y lo que falta reportar.
+- **Colores libres:** en cualquier interfaz se cambian ocho colores: principal, secundario, detalles, fondo, tarjetas, texto, líneas y clases realizadas.
+  - **Cómo se eligen:** con una rueda de color, escribiendo el código hex o el RGB, o con una paleta lista.
+  - **Claro y oscuro:** el fondo, las tarjetas, el texto, las líneas y las realizadas se guardan por separado en cada modo.
+  - **Siempre se lee:** si una combinación no se puede leer, la app ajusta el tono lo justo y lo avisa.
+- **Las mismas funciones en todas:** cada interfaz lleva todas las pestañas y opciones de la app. Solo cambia cómo se ven.
 - **Alto contraste en todas:** textos con contraste mínimo de 7 a 1, bordes gruesos y sin fondos de adorno. Funciona en modo claro y oscuro.
 - **Interfaz propia:** cada persona elige qué bloques ve, en qué orden y de qué tamaño, y la guarda con un nombre.
 - **Vista previa:** se ve cómo queda antes de aplicarla.
@@ -877,7 +890,7 @@ Se revisa toda la app, parte por parte:
 <details>
 <summary>Por definir</summary>
 
-- Cuáles de las 10 interfaces se quedan, con qué cambios y cuál es la inicial para cada rol.
+- Cuáles de las 13 interfaces se quedan, con qué cambios y cuál es la inicial para cada rol.
 - Qué bloques se pueden mover u ocultar en cada pantalla.
 - Si Administración puede elegir la interfaz inicial de los profesores.
 
