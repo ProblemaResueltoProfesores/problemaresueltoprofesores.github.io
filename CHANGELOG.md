@@ -26,10 +26,10 @@ Las versiones van de la más antigua a la más nueva.
 | [1.8.1](#versión-181--hotfix-minor-critical-old) | Hotfix, Minor, Critical | Old |
 | [1.9](#versión-19--update--hardening-major-old) | Update & Hardening, Major | Old |
 | [1.9.1](#versión-191--update--hardening-minor-old) | Update & Hardening, Minor | Old |
-| [1.9.2](#versión-192--hotfix-minor-active) | Hotfix, Minor | Active |
-| [1.9.x](#versión-19x--hotfix-minor-standby) | Hotfix, Minor | Standby |
-| [1.10](#versión-110--update--rework-major-in-progress) | Update & Rework, Major | In progress |
-| [1.10.1](#versión-1101--update-minor-planning) | Update, Minor | Planning |
+| [1.9.2](#versión-192--hotfix-minor-old) | Hotfix, Minor | Old |
+| [1.10](#versión-110--update--rework-major-superseded) | Update & Rework, Major | Superseded |
+| [1.10.1](#versión-1101--update-minor-active) | Update, Minor | Active |
+| [1.10.x](#versión-110x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
 
 ## Leyenda
@@ -38,7 +38,7 @@ Las versiones van de la más antigua a la más nueva.
 
 | Parte | Qué indica | Ejemplos |
 | --- | --- | --- |
-| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales o la segunda parte de una versión grande. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.9.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
+| **Versión** | `X` entregas principales · `Y` mejoras del sistema · `Z` parches puntuales o la segunda parte de una versión grande. Después de `1.9` sigue `1.10`, no `2.0`. `X.Y.x` (por ejemplo `1.10.x`) reserva los parches de emergencia de la versión activa y se mueve después de cada versión nueva. | `1.5.3`, `1.10` |
 | **Categoría** | Tipo de lanzamiento | Concept, Opening, Update, Rework, Hardening (refuerzo de seguridad y estabilidad), Hotfix |
 | **Alcance** | Magnitud del ajuste | Major, Minor |
 | **Prioridad** | Urgencia, si hace falta | Critical, High, Low |
@@ -930,7 +930,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.9.2 — Hotfix, Minor (Active)
+## Versión 1.9.2 — Hotfix, Minor (Old)
 
 *Apunte: completa el borrado de datos de la 1.9.1; publicada el 24 de diciembre de 2026.*
 
@@ -951,25 +951,16 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.9.x — Hotfix, Minor (Standby)
+## Versión 1.10 — Update & Rework, Major (Superseded)
 
-*Apunte: parches de emergencia sobre la 1.9.2; solo se publican si aparece un bug.*
-
-> [!NOTE]
-> No tiene contenido planeado. Si aparece un error urgente, se arregla y se publica con el siguiente número libre, sin esperar a la versión que esté en curso. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.10.x).
-
----
-
-## Versión 1.10 — Update & Rework, Major (In progress)
-
-*Apunte: interfaces distintas y personalizables, y mejora general de la página; primera de dos partes, la segunda es la 1.10.1.*
+*Apunte: interfaces distintas y personalizables, y mejora general de la página; terminada el 24 de diciembre de 2026 y publicada dentro de la 1.10.1.*
 
 ### Interfaces
 - **13 interfaces para elegir:** no solo cambian los colores, también el menú, el orden de la pantalla y lo que se ve primero.
 
 | Interfaz | Cómo es | Pensada para |
 | --- | --- | --- |
-| Clásica | La de hoy, más ordenada: pestañas arriba y la semana en columnas. | Quien ya usa la app |
+| Clásica | La de siempre: pestañas arriba y la semana en columnas. | Quien ya usa la app |
 | Panel | Menú a la izquierda, con la lista y el detalle a la vez. | Administración en computadora |
 | Agenda | El calendario por horas ocupa la pantalla y marca la hora actual. | Quien piensa en horarios |
 | Bolsillo | La próxima clase en grande, botones grandes y menú abajo. | Quien usa solo el celular |
@@ -1004,23 +995,27 @@ Las versiones van de la más antigua a la más nueva.
 - **Resumen «Mi día» como inicio del profesor:** clases de hoy, reportes pendientes y pagos, para resolverlos desde ahí. Se puede apagar en Configuración.
 - **Abrir al instante:** la app muestra lo último guardado en el dispositivo y se actualiza por detrás.
 - **Cargar solo lo que se usa:** se descarga únicamente la interfaz elegida, con su tipo de letra. Las demás no le pesan a nadie.
-- **Revisión de todas las pantallas:** orden, textos, espacios, celular, modo oscuro y accesibilidad.
-- **Condición:** la página no debe abrir más lento que en la 1.9, aunque tenga más opciones.
+- **Revisión de todas las pantallas:**
+  - en el celular, el encabezado ocupa dos filas en vez de tres y las cifras van de a dos;
+  - «Clases por confirmar» se resuelve sin deslizar de lado;
+  - la campana ya no se corta en pantallas chicas;
+  - los textos dicen «1 clase» o «3 clases», ya no «clase(s)».
+- **Peso de la página:** la primera carga pesa unos 34 KB más que en la 1.9. Al recargar se ve lo último de inmediato, sin esperar los datos.
 
-<details>
-<summary>Por definir</summary>
-
-- Cuáles de las 13 interfaces se quedan, con qué cambios y cuál es la inicial para cada rol.
-- Qué bloques se pueden mover u ocultar en cada pantalla.
-- Si Administración puede elegir la interfaz inicial de los profesores.
-
-</details>
+### Cómo quedó
+- **Interfaz inicial:** todos empiezan con la Clásica y cada persona elige la suya en ⚙ → «Interfaz y colores». Administración no la elige por los profesores.
+- **«Mi día»:** Bolsillo, Paso a paso, Pizarra, Mosaico, Consola y Minimalista abren en su propia pantalla, porque ya resumen el día.
+- **Bloques:** se ordenan en «Mi día» y en el Panel de inicio. «Por reportar», «Clases por confirmar» y «Alertas y pendientes» siempre se ven.
 
 ---
 
-## Versión 1.10.1 — Update, Minor (Planning)
+## Versión 1.10.1 — Update, Minor (Active)
 
-*Apunte: segunda parte de la 1.10, con las opciones de comodidad y personalización; se hace justo después de publicar la primera.*
+*Apunte: 13 interfaces para elegir, «Mi día», y más de 25 opciones de comodidad y personalización; publicada el 24 de diciembre de 2026.*
+
+### Lo principal
+- **Incluye toda la 1.10:** 13 interfaces con colores libres, el resumen «Mi día» y la app que se abre al instante al recargar. Está en ⚙ → «Interfaz y colores».
+- **Configuración más completa:** en ⚙ → «Configuración», con buscador y perfiles rápidos.
 
 ### Comodidad
 
@@ -1034,20 +1029,43 @@ Las versiones van de la más antigua a la más nueva.
 | Modo ligero | Apaga animaciones y mascota y carga las cosas a medida que se necesitan. Pensado para celulares lentos. | Sí, No | No |
 
 ### Personalización
-- **Apariencia:** fondo, esquinas, densidad, tipo de modo oscuro (gris oscuro o negro puro), mascota, animaciones y confeti.
-- **Texto:** tipo de letra, espacio entre líneas y formatos de fecha y hora.
-- **Navegación:** pestaña al abrir, orden de pestañas, ocultar pestañas, posición de las pestañas en el celular y pestañas solo con ícono.
-- **Herramientas:** perfiles rápidos (Estándar, Lectura cómoda, Ahorro de datos, Concentración, Compacto), buscador de opciones, «Ver solo lo que cambié», exportar e importar la configuración y atajos de teclado.
-- **Otros:** agrupar avisos, modo discreto (montos ocultos hasta tocarlos), zona horaria, subrayar enlaces, ayudas y confirmaciones extra.
+- **Apariencia:** fondo (liso, puntos, cuadrícula o líneas), esquinas, espacio entre elementos, modo oscuro gris o negro puro, mascota, animaciones y confeti.
+- **Texto:** tipo de letra, espacio entre líneas y formatos de fecha y hora. Los formularios usan el formato del dispositivo.
+- **Menú:** pestaña al abrir, orden, ocultar pestañas, menú arriba o abajo en el celular y pestañas solo con ícono. Una pestaña oculta vuelve a verse si tiene algo pendiente.
+- **Herramientas:**
+  - perfiles rápidos: Estándar, Lectura cómoda, Ahorro de datos, Concentración y Compacto;
+  - buscador de opciones y «Ver solo lo que cambié»;
+  - exportar e importar la configuración;
+  - atajos de teclado, apagados al inicio.
+- **Otros:**
+  - agrupar avisos por tema;
+  - modo discreto: los montos se tapan hasta tocarlos;
+  - zona horaria: las clases siguen en hora de Lima y se puede ver también la hora del dispositivo;
+  - subrayar enlaces, ocultar textos de ayuda y confirmaciones extra.
 
 ### Opciones de developer
-- **Solo para el rol Developer:** una sección de Configuración que los demás roles no ven.
-- **Contenido:**
-  - cuánto tarda cada respuesta del servidor;
-  - versión instalada comparada con la del changelog;
-  - forzar una recarga sin caché;
-  - atajo al modo prueba y al panel de soporte.
-- **Sin dinero:** como en el resto de la app, nada relacionado con montos.
+- **Solo para el rol Developer:** cuánto tarda cada respuesta del servidor, comparación de la versión instalada con la del changelog, recarga sin caché y acceso directo al modo prueba y al soporte.
+- **Sin dinero:** no muestra nada relacionado con montos.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- Archivos nuevos: `nuevo_v110.html`, `nuevo_panel.html` y un `ifaz_…html` por cada una de las 12 interfaces nuevas.
+- El panel de interfaz, la Configuración completa y los estilos de cada interfaz se descargan solo cuando se usan.
+- La búsqueda de cambios pasa de cada 15 segundos a cada minuto por defecto; el chat abierto sigue cada 4 segundos.
+- `APP_VERSION` pasa a `1.10.1`. Publicada como versión 27 de Apps Script, en la misma implementación (el enlace no cambia).
+- **Pruebas:** 907 aprobadas (783 anteriores y 124 nuevas).
+
+</details>
+
+---
+
+## Versión 1.10.x — Hotfix, Minor (Standby)
+
+*Apunte: parches de emergencia sobre la 1.10.1; solo se publican si aparece un bug.*
+
+> [!NOTE]
+> No tiene contenido planeado. Si aparece un error urgente, se arregla y se publica con el siguiente número libre, sin esperar a la versión que esté en curso. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.11.x).
 
 ---
 
