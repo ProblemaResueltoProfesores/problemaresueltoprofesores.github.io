@@ -28,7 +28,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.9.1](#versión-191--update--hardening-minor-old) | Update & Hardening, Minor | Old |
 | [1.9.2](#versión-192--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.10](#versión-110--update--rework-major-superseded) | Update & Rework, Major | Superseded |
-| [1.10.1](#versión-1101--update-minor-active) | Update, Minor | Active |
+| [1.10.1](#versión-1101--update-minor-old) | Update, Minor | Old |
+| [1.10.2](#versión-1102--hotfix--rework-major-active) | Hotfix & Rework, Major | Active |
 | [1.10.x](#versión-110x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
 
@@ -1009,7 +1010,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.10.1 — Update, Minor (Active)
+## Versión 1.10.1 — Update, Minor (Old)
 
 *Apunte: 13 interfaces para elegir, «Mi día», y más de 25 opciones de comodidad y personalización; publicada el 24 de diciembre de 2026.*
 
@@ -1060,9 +1061,58 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
+## Versión 1.10.2 — Hotfix & Rework, Major (Active)
+
+*Apunte: tu diseño aparece desde el primer momento al entrar, y ahora cada diseño cambia todas las pantallas y tiene sus propias animaciones; publicada el 25 de diciembre de 2026.*
+
+### Corrección
+- **El diseño ya no llega tarde:** al entrar en un dispositivo nuevo, la app se veía unos 2 segundos en la Clásica antes de recordar el diseño elegido. Ahora el diseño llega junto con los datos y se ve desde el inicio.
+- **Después de una actualización:** la app usa el diseño que ya tenía guardado y lo renueva por detrás, sin parpadeo.
+
+### Cada diseño, en todas las pantallas
+Antes el diseño solo cambiaba «Mi día», las clases y el menú. Ahora también cambia cifras, tablas, formularios, ventanas, menús, chat y avisos.
+
+| Diseño | Cómo se ve el resto de la app | Cómo se mueve |
+| --- | --- | --- |
+| Panel | Cifras en una sola franja y las ventanas como un cajón al costado | El contenido sale del menú, corto y directo |
+| Agenda | Todo sobre la hoja del calendario, con cifras como bloques de clase | La línea de la hora baja y descubre la página |
+| Bolsillo | Tarjetas redondas, filas como fichas y ventanas que suben desde abajo | Una pantalla empuja a la otra, según hacia dónde vas |
+| Paso a paso | Letra más grande, bordes gruesos y una sola columna | Un fundido tranquilo; nada se desplaza |
+| Tablero | Cada bloque es una columna con su cabecera de color | Las fichas caen en su lugar, una tras otra |
+| Cuaderno | Hojas cuadriculadas con margen rojo | Se pasa la hoja y se subrayan las cifras |
+| Pizarra | Marcos trazados a mano y cifras grandes sin caja | Los títulos y las cifras se escriben de izquierda a derecha |
+| Planilla | Celdas unidas y la celda activa bajo el cursor | Las filas se llenan al instante; nada se desliza |
+| Mosaico | Las cifras son bloques de color | La pantalla crece desde el bloque que tocaste |
+| Oficina | Cada pestaña es un documento y los avisos van en la barra de estado | Las hojas entran desde abajo |
+| Consola | Fichas grandes con un marco que sigue al cursor | Los estantes se deslizan y los avisos se abren como un logro |
+| Minimalista | Sin cajas: texto, aire y líneas finas | El texto aparece y la línea bajo el título se traza |
+
+- **Clásica:** se queda como siempre.
+- **Al cerrar una ventana:** ahora sale con el movimiento de su diseño, en vez de desaparecer de golpe.
+- **Íconos:** la campana, el sol y la luna son íconos de línea, iguales en todos los dispositivos.
+
+### Animaciones a tu gusto
+- **Tres niveles:** en ⚙ → «Configuración» → «Animaciones» eliges Completas, Suaves (solo aparecer y desaparecer) o Apagadas.
+- **Menos movimiento:** si tu dispositivo pide reducir el movimiento, la app usa «Suaves» sola.
+- **Sin esperas:** los cambios de pestaña duran poco más de medio segundo como máximo, y una actualización automática nunca los repite.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- El ingreso avisa qué estilos ya tiene el dispositivo y el servidor agrega solo los que faltan. Si algo falla, se descargan aparte, como antes.
+- Los estilos nuevos van dentro de los archivos `ifaz_…html`: cada persona descarga solo los de su diseño. La página principal pesa unos 3 KB más.
+- Se corrige una descarga doble al cambiar de diseño y el color de las iniciales en alto contraste.
+- La opción «Animaciones» pasa de sí o no a tres niveles; lo que ya estaba guardado sigue valiendo.
+- `APP_VERSION` pasa a `1.10.2`. Publicada como versión 28 de Apps Script, en la misma implementación (el enlace no cambia).
+- **Pruebas:** 938 aprobadas (907 anteriores y 31 nuevas), más la revisión de contraste de todas las pestañas en los 13 diseños.
+
+</details>
+
+---
+
 ## Versión 1.10.x — Hotfix, Minor (Standby)
 
-*Apunte: parches de emergencia sobre la 1.10.1; solo se publican si aparece un bug.*
+*Apunte: parches de emergencia sobre la 1.10.2; solo se publican si aparece un bug.*
 
 > [!NOTE]
 > No tiene contenido planeado. Si aparece un error urgente, se arregla y se publica con el siguiente número libre, sin esperar a la versión que esté en curso. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.11.x).
