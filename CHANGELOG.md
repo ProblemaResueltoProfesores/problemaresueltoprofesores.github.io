@@ -29,7 +29,8 @@ Las versiones van de la más antigua a la más nueva.
 | [1.9.2](#versión-192--hotfix-minor-old) | Hotfix, Minor | Old |
 | [1.10](#versión-110--update--rework-major-superseded) | Update & Rework, Major | Superseded |
 | [1.10.1](#versión-1101--update-minor-old) | Update, Minor | Old |
-| [1.10.2](#versión-1102--hotfix--rework-major-active) | Hotfix & Rework, Major | Active |
+| [1.10.2](#versión-1102--hotfix--rework-major-old) | Hotfix & Rework, Major | Old |
+| [1.10.3](#versión-1103--rework-minor-active) | Rework, Minor | Active |
 | [1.10.x](#versión-110x--hotfix-minor-standby) | Hotfix, Minor | Standby |
 | [Futuro](#futuro--update-major-backlog) | Update, Major | Backlog |
 
@@ -1061,7 +1062,7 @@ Las versiones van de la más antigua a la más nueva.
 
 ---
 
-## Versión 1.10.2 — Hotfix & Rework, Major (Active)
+## Versión 1.10.2 — Hotfix & Rework, Major (Old)
 
 *Apunte: tu diseño aparece desde el primer momento al entrar, y ahora cada diseño cambia todas las pantallas y tiene sus propias animaciones; publicada el 25 de diciembre de 2026.*
 
@@ -1110,9 +1111,53 @@ Antes el diseño solo cambiaba «Mi día», las clases y el menú. Ahora tambié
 
 ---
 
+## Versión 1.10.3 — Rework, Minor (Active)
+
+*Apunte: de «Pagos» hasta la última pestaña, cada diseño acomoda, carga y anima la pantalla a su manera, también en el celular; publicada el 25 de diciembre de 2026.*
+
+### Cada diseño arma la pantalla a su manera
+Mis pagos, Mi perfil, Mi disponibilidad, Mis alumnos, Equipo y Chat tenían la misma estructura en todos los diseños y solo cambiaban de color. Lo mismo pasaba en Pagos, Directorio, Usuarios y Comprobantes de Administración.
+
+| Diseño | Cómo se arma ahora | Cómo carga |
+| --- | --- | --- |
+| Panel | Una línea por persona o pago, y el perfil con columna lateral | Una línea avanza sobre filas quietas |
+| Agenda | Pagos con la fecha al margen y alumnos por columnas de día | La línea de la hora recorre el día vacío |
+| Bolsillo | Perfil como los ajustes del celular y el chat en globos | Fichas redondas que respiran por turnos |
+| Paso a paso | Un pago a la vez, el perfil en pasos numerados y botones anchos | Lo dice con palabras, sin moverse |
+| Tablero | Pagos en columnas por estado y cada alumno en la suya | Fichas que caen en tres columnas |
+| Cuaderno | Pagos con línea de puntos y datos escritos sobre renglones | Los renglones se escriben uno por uno |
+| Pizarra | Montos grandes sin caja y el chat escrito en el tablero | Trazos de tiza que se escriben y se borran |
+| Planilla | Filas numeradas, con cada dato y su valor en una celda | Las celdas se van calculando |
+| Mosaico | Cada persona, pago y dato es un bloque de color | Los bloques se encienden por turnos |
+| Oficina | Listas numeradas, el perfil como formulario y el chat como bandeja de correo | Párrafos con el avance en la barra de estado |
+| Consola | Ficha de jugador, alumnos con portada y pagos con medalla | Un marco recorre las portadas |
+| Minimalista | Texto alineado en columnas, sin fotos ni recuadros | Una sola línea que crece y se va |
+
+- **La animación se ve cuando llegan los datos:** antes se gastaba en la pantalla de carga y los datos aparecían igual en todos los diseños.
+- **Una sola señal de carga:** ya no sale el círculo general encima de la carga de cada diseño.
+- **Clásica:** se queda como siempre.
+
+### En el celular
+- **Listas sin mover la pantalla de lado:** Alumnos, Pagos, Directorio, Usuarios y los datos de pago de los profesores se muestran como fichas, con todos los botones a la vista. Vale para todos los diseños, menos Clásica.
+- **Corrección en Pizarra:** la ventana para editar horas salía transparente encima del calendario.
+
+<details>
+<summary>Notas técnicas</summary>
+
+- La composición, la carga y la llegada de cada diseño van dentro de su `ifaz_…html`: cada persona descarga solo las del suyo.
+- Las tablas conservan sus filas y botones; solo cambia cómo se muestran. En computadora, Panel, Pizarra, Planilla, Oficina y Minimalista mantienen las tablas.
+- El calendario de Mi disponibilidad conserva sus medidas, para que arrastrar siga igual.
+- «Suaves» y «Apagadas» también valen para las cargas y la llegada de los datos.
+- `APP_VERSION` pasa a `1.10.3`. Publicada como versión 29 de Apps Script, en la misma implementación (el enlace no cambia).
+- **Pruebas:** 967 aprobadas (938 anteriores y 29 nuevas), más la revisión de contraste y desbordes en los 13 diseños, en computadora y celular.
+
+</details>
+
+---
+
 ## Versión 1.10.x — Hotfix, Minor (Standby)
 
-*Apunte: parches de emergencia sobre la 1.10.2; solo se publican si aparece un bug.*
+*Apunte: parches de emergencia sobre la 1.10.3; solo se publican si aparece un bug.*
 
 > [!NOTE]
 > No tiene contenido planeado. Si aparece un error urgente, se arregla y se publica con el siguiente número libre, sin esperar a la versión que esté en curso. Con cada versión nueva, esta sección pasa a la siguiente (por ejemplo, 1.11.x).
