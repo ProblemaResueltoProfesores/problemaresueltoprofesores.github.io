@@ -1113,7 +1113,18 @@ Antes el diseño solo cambiaba «Mi día», las clases y el menú. Ahora tambié
 
 ## Versión 1.10.3 — Rework, Minor (Active)
 
-*Apunte: de «Pagos» hasta la última pestaña, cada diseño acomoda, carga y anima la pantalla a su manera, también en el celular; publicada el 25 de diciembre de 2026.*
+*Apunte: de «Pagos» hasta la última pestaña, cada diseño acomoda, carga y anima la pantalla a su manera, también en el celular, y llega Neo-Swiss; publicada el 25 de diciembre de 2026.*
+
+### Nuevo diseño: Neo-Swiss
+Un cartel que se rearma en cada pestaña. Junta la retícula y la letra enorme del diseño suizo, sellos y kanji japoneses y cortes de afiche punk. Es el diseño número 14 y se elige aparte para computadora y para celular, en ⚙, «Interfaz y colores».
+
+- **El cartel:** siete piezas forman un dibujo por pestaña, como un reloj en Horario, una llave en Usuarios o un recibo con su visto en Comprobantes. Al cambiar de pestaña, las piezas viajan de un dibujo al otro.
+- **El título:** cambia letra por letra y muestra cuántas clases, alumnos o profesores hay.
+- **La carga:** las letras del título engordan y adelgazan por turnos hasta que llegan los datos.
+- **Las ventanas:** crecen desde el botón o la fila que se tocó.
+- **Los kanji son adorno:** cada uno va junto a su palabra en español.
+- **En el celular:** cada dibujo tiene su propia versión y «Más» abre un índice a toda pantalla.
+- **Colores:** tinta, rosa pálido y bermellón, con modo claro y oscuro. Se pueden cambiar como en los demás diseños.
 
 ### Cada diseño arma la pantalla a su manera
 Mis pagos, Mi perfil, Mi disponibilidad, Mis alumnos, Equipo y Chat tenían la misma estructura en todos los diseños y solo cambiaban de color. Lo mismo pasaba en Pagos, Directorio, Usuarios y Comprobantes de Administración.
@@ -1132,6 +1143,7 @@ Mis pagos, Mi perfil, Mi disponibilidad, Mis alumnos, Equipo y Chat tenían la m
 | Oficina | Listas numeradas, el perfil como formulario y el chat como bandeja de correo | Párrafos con el avance en la barra de estado |
 | Consola | Ficha de jugador, alumnos con portada y pagos con medalla | Un marco recorre las portadas |
 | Minimalista | Texto alineado en columnas, sin fotos ni recuadros | Una sola línea que crece y se va |
+| Neo-Swiss | Montos y nombres enormes entre rayas, y el equipo como carteles de iniciales | Las letras del título cambian de grosor por turnos |
 
 - **La animación se ve cuando llegan los datos:** antes se gastaba en la pantalla de carga y los datos aparecían igual en todos los diseños.
 - **Una sola señal de carga:** ya no sale el círculo general encima de la carga de cada diseño.
@@ -1139,7 +1151,14 @@ Mis pagos, Mi perfil, Mi disponibilidad, Mis alumnos, Equipo y Chat tenían la m
 
 ### En el celular
 - **Listas sin mover la pantalla de lado:** Alumnos, Pagos, Directorio, Usuarios y los datos de pago de los profesores se muestran como fichas, con todos los botones a la vista. Vale para todos los diseños, menos Clásica.
-- **Corrección en Pizarra:** la ventana para editar horas salía transparente encima del calendario.
+- **Planilla semanal:** también se muestra como fichas, con el saldo total y «Pagar» a la vista.
+
+### Correcciones
+- **Botones fuera de la vista:** en algunas pantallas de computadora, Panel, Paso a paso y Oficina dejaban «Pagar» o «Eliminar» escondidos a la derecha de la tabla. Ahora los botones bajan de línea y, si la tabla no entra, pasa a fichas. En Clásica bajan de línea, pero en pantallas de menos de 1100 px la planilla todavía puede pedir moverse de lado.
+- **Modo oscuro:** el botón principal se confundía con el fondo en Paso a paso, Tablero, Cuaderno, Planilla, Oficina y Minimalista, y el botón oscuro ahora tiene borde.
+- **Enlaces de las ventanas:** llevan el color del diseño y no el azul del navegador.
+- **Pizarra:** la ventana para editar horas salía transparente encima del calendario, y en un chat vacío no se leía el aviso.
+- **Solo iconos:** «Más» se quedaba sin dibujo en los diseños con menú de texto.
 
 <details>
 <summary>Notas técnicas</summary>
@@ -1148,8 +1167,10 @@ Mis pagos, Mi perfil, Mi disponibilidad, Mis alumnos, Equipo y Chat tenían la m
 - Las tablas conservan sus filas y botones; solo cambia cómo se muestran. En computadora, Panel, Pizarra, Planilla, Oficina y Minimalista mantienen las tablas.
 - El calendario de Mi disponibilidad conserva sus medidas, para que arrastrar siga igual.
 - «Suaves» y «Apagadas» también valen para las cargas y la llegada de los datos.
-- `APP_VERSION` pasa a `1.10.3`. Publicada como versión 29 de Apps Script, en la misma implementación (el enlace no cambia).
-- **Pruebas:** 967 aprobadas (938 anteriores y 29 nuevas), más la revisión de contraste y desbordes en los 13 diseños, en computadora y celular.
+- `APP_VERSION` pasa a `1.10.3`. Publicada como versión 29 de Apps Script, y como versión 30 con Neo-Swiss y las correcciones, en la misma implementación (el enlace no cambia).
+- Archivo nuevo: `ifaz_swiss.html`. Lleva su letra dentro y solo la descarga quien elige ese diseño.
+- Los estilos tienen su propia revisión (`IFZ_REV`): si cambian dentro de la misma versión, cada equipo descarga los nuevos al entrar.
+- **Pruebas:** 1005 aprobadas, 36 de ellas nuevas para Neo-Swiss y las correcciones, más la revisión de contraste en pestañas y ventanas de los 14 diseños.
 
 </details>
 
